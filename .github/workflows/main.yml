@@ -34,6 +34,7 @@ jobs:
         env:
           DRIVE_CREDENTIALS: ${{ secrets.DRIVE_CREDENTIALS }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+          MAIN_FOLDER_ID: ${{ secrets.MAIN_FOLDER_ID }}
         run: python intro_video.py
 
       - name: Run Main Video Generator
