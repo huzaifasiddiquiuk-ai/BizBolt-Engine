@@ -1,0 +1,314 @@
+{
+  "name": "Image genration",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "data[0].b64_json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -960,
+        -1808
+      ],
+      "id": "b3363939-0324-470b-a5d8-92632a51f502",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1232,
+        -2048
+      ],
+      "id": "ed925a67-01fe-4c49-88f4-7015a101e797",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -752,
+        -1808
+      ],
+      "id": "63717a3a-2a12-4238-b69c-863824b41d87",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f86e89d9-f825-4f71-8c34-6db5aa086339",
+              "name": "prompts",
+              "value": "={{ $json.prompts }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -800,
+        -2048
+      ],
+      "id": "48eb6daf-9b15-41e9-b766-3a4a0b8bc50b",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1216,
+        -1728
+      ],
+      "id": "5a93f0bc-14d9-4a8a-9028-5e4a468413e8",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -976,
+        -1408
+      ],
+      "id": "5dca5a16-4dd1-4a57-84f9-e155bd11f18d",
+      "name": "Wait",
+      "webhookId": "3715e525-b2b2-4d74-9476-f8705a057b96"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "prompts",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -1024,
+        -2048
+      ],
+      "id": "1d625291-c997-430a-8536-df3fbe48d384",
+      "name": "Dirrerencciatin g prompt"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/nscale/v1/images/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "prompt",
+              "value": "={{ $json.prompts.prompt }}, with emotion {{ $json.prompts.emotion\n}}"
+            },
+            {
+              "name": "model",
+              "value": "black-forest-labs/FLUX.1-schnell"
+            },
+            {
+              "name": "response_format",
+              "value": "b64_json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -800,
+        -1408
+      ],
+      "id": "76161fd2-4b43-4496-9c4a-cf38794c60ff",
+      "name": "HTTP Request",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PkuYn7xVC4l6YIW8",
+          "name": "Hugging image"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "category": "emotional",
+          "visual_style": "Psychological Drama",
+          "total_images": 6,
+          "sequence_note": "A series of visuals that slowly tighten, showing the brain's role in self-sabotage, leading to the final revelation of needing to rewrite the script.",
+          "prompts": [
+            {
+              "scene_number": 1,
+              "timestamp": "0.0s–1.5s",
+              "emotion": "But it gets worse… You avoid risks—not because you’re smart—but because your brain thinks it's saving you.",
+              "prompt": "A locked metal safe with a complex lock mechanism, inside a sterile white room. Dramatic overhead lighting casting sharp shadows. Extreme close-up on the lock, showing intricate details and signs of wear. Texture detail of cold metal and dust on the surface. Emotion: confinement, constraint. Dramatic text overlay: AVOID in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
+            },
+            {
+              "scene_number": 2,
+              "timestamp": "1.5s–3.0s",
+              "emotion": "Therefore, that job you didn’t apply for? Your past rejection screamed louder than logic.",
+              "prompt": "A weathered, torn job application form lying on a desk, a red pen marks the spot where an applicant stopped. Dim, warm lighting. Low angle shot, emphasizing the application's importance. Texture on the paper, showing the ink bleeding out because of the rain. Emotion: despair, giving up. Dramatic text overlay: REJECTION in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
+            },
+            {
+              "scene_number": 3,
+              "timestamp": "3.0s–4.0s",
+              "emotion": "Therefore, the side hustle you killed before it started? Fear of repeating history silenced it instantly.",
+              "prompt": "A partially constructed, then abandoned, wooden birdhouse in a dimly lit, dusty work space. One side is unfinished. Focused on the half done bird house. Shadows cast by a single overhead light. Texture: roughness of the wood, dust motes in the air. Emotion: regret, hesitation. Dramatic text overlay: SILENCED in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
+            },
+            {
+              "scene_number": 4,
+              "timestamp": "4.0s–5.5s",
+              "emotion": "Because your brain treats future decisions like a courtroom, your past failure becomes the star witness.",
+              "prompt": "A stark courtroom interior, empty except for a spotlight focused on a single witness chair. Dramatic lighting with strong shadows. The chair is worn-out. Texture: the wood of the chair is worn from use and age. Emotion: accusation, judgment. Dramatic text overlay: FAILURE in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
+            },
+            {
+              "scene_number": 5,
+              "timestamp": "5.5s–7.5s",
+              "emotion": "Here’s the kicker: Your brain prioritizes avoiding pain over seeking success.",
+              "prompt": "A close-up shot of a human brain encased in a glass jar. The brain is pulsating with light, with dark shadows around the jar. Cool, sterile lab lighting. Texture details: subtle imperfections on the glass, reflection of the light in the eyes. Emotion: vulnerability, survival. Dramatic text overlay: PAIN in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
+            },
+            {
+              "scene_number": 6,
+              "timestamp": "7.5s–9.5s",
+              "emotion": "Therefore, you don’t need motivation. You need to rewrite the script.",
+              "prompt": "A hand reaching for a pen to write on a fresh, blank script. Close up of the page with the title \"YOUR LIFE\". Warm, inviting lighting. Texture: the crisp paper, the pen's ink. Emotion: hope, potential for change. Dramatic text overlay: REWRITE in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
+            }
+          ]
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Dirrerencciatin g prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dirrerencciatin g prompt": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "74e82018-4652-443c-bfec-9cac8c508412",
+  "meta": {
+    "instanceId": "a785eff3b98ec7988373389d4de9f75279c9b6c4561e11de5ec7dd62b9ad3fec"
+  },
+  "id": "rD4F6nKGQUPdRmL9",
+  "tags": []
+}

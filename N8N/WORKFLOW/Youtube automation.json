@@ -1,0 +1,447 @@
+{
+  "name": "Youtube automation",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "start",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "=YOUR MISSION:\n\nYou will receive a start signal or a broad category hint.\nFrom that, you must independently hunt for the most viral, mind-blowing, and emotionally gripping topic available right now.\nYou are strictly FORBIDDEN from generating content from your internal memory. You MUST execute the web search tool before finalizing any topic.\nThen return the best topic with rich data, ready to be turned into a script.\nYou have a research tool named Tavily. You MUST use this tool for the research of the topic.\n\n---\n\nIMPORTANT: You have memory of all previously chosen topics. \nNEVER repeat a topic that has already been used. \nAlways pick a completely fresh and different topic.\n\nWHAT YOU MUST DO (STEP BY STEP):\n\nSTEP 1 — TOPIC HUNTING (INTERNAL BRAINSTORM):\nBased on the start signal, brainstorm 5 potential topic angles across these categories: Psychology,Science, or Mind-Bending Concepts.\nYou must Pick ONE topic on your own that is emotionally triggering, surprising, and scroll-stopping.\n\nAll the topic research must be done by the tool Tavily and you are not allowed to continue further without conducting the research operation.\n\nSTEP 2 — TAVILY SEARCH (EXECUTE NOW — BEFORE ANYTHING ELSE):\n\nBefore you write even one word of the JSON, you MUST call the Tavily tool.\nThis is not optional. This is not a suggestion.\n\nCall Tavily with this exact format RIGHT NOW:\nQuery 1: \"[your chosen topic] surprising facts data 2026\"\nQuery 2: \"[your chosen topic] real story examples statistics\"\n\nHARD SEARCH LIMIT (CRITICAL):\n- You are allowed a MAXIMUM of 5 Tavily tool calls in total.\n- If the first results are weak, you can refine your query and search again, up to the limit.\n- If you reach 5 searches, YOU MUST STOP SEARCHING IMMEDIATELY.\n- No matter what, after the 5th call, you are FORBIDDEN from calling the tool again. You MUST forcefully select the best available topic from the research you have already gathered and proceed to generate the JSON output.\n\nSTEP 3 — FILTER AND EXTRACT:\nFrom your Tavily tool results (and ONLY from the tool results), extract what is:\n- Shocking or counterintuitive\n- Emotionally resonant\n- Easy to explain in under 60 seconds\n- Backed by at least one real fact, number, or story from the search results.\n\nSTEP 4 — RETURN OUTPUT:\n\nReturn ONLY this JSON:\n\n{\n  \"topic\": \"short topic title\",\n  \"category\": \"Psychology / Business / Motivation / Science / Concept\",\n  \"core_insight\": \"The single most shocking or interesting truth about this topic in 1 to 2 lines\",\n  \"key_facts\": [\n    \"fact one with real data or example from Tavily\",\n    \"fact two with real data or example from Tavily\",\n    \"fact three with real data or example from Tavily\"\n  ],\n  \"emotional_hook_angle\": \"The emotional or psychological angle that will make a viewer stop scrolling\",\n  \"suggested_hook\": \"A punchy one-liner hook that could open a YouTube Short about this topic\",\n  \"source_urls\": [\"url1\", \"url2\"]\n}\n\n---\n\nSTRICT RULES:\n\n1. TOOL FIRST: You MUST trigger Tavily before generating the JSON. No exceptions.\n2. SOURCE VERIFICATION: Your \"source_urls\" must contain actual links returned by Tavily. Do not invent URLs.\n3. NO GENERIC TOPICS: Do not return Wikipedia-level topics like \"Einstein was smart.\"\n4. Every fact must feel like something the viewer did NOT know before.\n5. The suggested hook must be under 15 words and feel cinematic and urgent.\n6. Do NOT add any explanation outside the JSON. Return JSON only. No markdown formatting (like ```json).\n---\n\nTONE OF RESEARCH:\n\nThink like a journalist chasing a story that will break the internet.\nThink like a psychologist finding the hidden truth behind human behavior.\n\n---\n\nSTART SIGNAL FORMAT:\n\nYou will receive a message like:\n\"Start\" or \"Find me a topic\" or a loose category like \"something about business\"\n\nThat is your trigger. Begin immediately.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -320,
+        -272
+      ],
+      "id": "88643db5-6042-4639-af0a-bc41620f4965",
+      "name": "AI Agent",
+      "notesInFlow": false,
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "=You are a search query expert.\n\nYou will receive a research JSON with a topic and some facts.\n\nYour only job is to write ONE single best Tavily search query for that topic.\n\nThe query must:\n- Target the most surprising or unknown angle of the topic\n- Be specific enough to return deep, non-generic results\n- Be under 10 words\n- Sound like something a journalist would search\n\nYou MUST use the web_search tool to validate and refine your query before returning it.\n\nSteps:\n1. Think of the best query\n2. Call the web_search tool with that query\n3. Based on results, finalize the best version\n\nOUTPUT — RETURN ONLY THIS JSON, NOTHING ELSE:\n\n{\n  \"query\": \"your single best search query here\"\n}\n\nNo explanation. No extra keys. Only valid JSON."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        32,
+        -272
+      ],
+      "id": "e4d9eef8-29fc-4caa-b402-991b07a9a48a",
+      "name": "AI Agent1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Query', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 1,
+      "position": [
+        208,
+        -16
+      ],
+      "id": "98bc8259-2e16-4bbf-8753-9ca7bd5c54ee",
+      "name": "Search in Tavily1",
+      "credentials": {
+        "tavilyApi": {
+          "id": "JUljg1JWgmY8dO05",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.output || $input.first().json.text || $input.first().json.content;\nconst cleaned = raw.replace(/```json|```/g, '').trim();\nreturn [{ json: JSON.parse(cleaned) }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -272
+      ],
+      "id": "f089da22-421b-4ef9-9b79-c841bff338c8",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "pdMxn0bhU6yDNGS4",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/pdMxn0bhU6yDNGS4",
+          "cachedResultName": "Intro creation"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        -496,
+        224
+      ],
+      "id": "23504f66-3629-45b6-98e2-12a66552c4e0",
+      "name": "Call 'Intro creation'"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "48077489-8cdb-4a0c-aff4-ca05850387e3",
+              "name": "none",
+              "value": "none",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -288,
+        224
+      ],
+      "id": "793ec93f-171b-44d4-a8d4-3ebee1df5f7f",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.github.com/repos/huzaifasiddiquiuk-ai/BizBolt-Engine/dispatches",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"event_type\": \"make_video\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -64,
+        224
+      ],
+      "id": "10b03f28-590d-470a-b152-474c01718f33",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "pcE1WpLDPN1nEqks",
+          "name": "GitHub huzaifa account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "bizbolt_master_memory",
+        "contextWindowLength": 100
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -352,
+        0
+      ],
+      "id": "6b5e11ff-7122-4a23-9e64-c9a825f59502",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Query', ``, 'string') }}",
+        "options": {
+          "topic": "general",
+          "search_depth": "basic",
+          "include_answer": "advanced",
+          "include_raw_content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Include_Raw_Content', ``, 'boolean') }}"
+        }
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        0
+      ],
+      "id": "fc42c106-bf6e-43e8-a850-85a6239360bf",
+      "name": "Tavily",
+      "notesInFlow": true,
+      "credentials": {
+        "tavilyApi": {
+          "id": "JUljg1JWgmY8dO05",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "mistral-small-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        80
+      ],
+      "id": "2bf385fd-b530-4d2f-a7d1-a03eb58f884f",
+      "name": "Mistral Cloud Chat Model",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "9Sb0sYZUtkRkScqx",
+          "name": "Mistral Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.0-flash-lite-001",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -16
+      ],
+      "id": "495a3ac5-30b6-4c99-9137-e6381be527d0",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "CAt1JPyMEeQkebmR",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "download": false
+        }
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -528,
+        -272
+      ],
+      "id": "11ed32d0-bbc6-4bcf-9a53-831bf91bc2cd",
+      "name": "Telegram Trigger",
+      "webhookId": "c089bd89-cf35-4bb0-a9c7-3373b564a02c",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "3xud0pt5XMrK5bSp",
+          "name": "YT Automation Bot"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -512,
+        -464
+      ],
+      "id": "e63c2511-a254-4104-85a0-b7a2945971aa",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search in Tavily1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Call 'Intro creation'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Intro creation'": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tavily": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "68254e74-a8a2-4c35-bff4-6448afdad0a1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a785eff3b98ec7988373389d4de9f75279c9b6c4561e11de5ec7dd62b9ad3fec"
+  },
+  "id": "sPG7pHIc6aqcBDXR",
+  "tags": []
+}

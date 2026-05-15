@@ -1,0 +1,165 @@
+{
+  "name": "Delete all raw material",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "// Music aur Video folder isme se nikaal diye gaye hain\nconst foldersToProcess = [\n  { name: \"input\",    id: \"1C37M5scT1ijL9ljwdSFLicYiOdcTSVJU\" },\n  { name: \"audio\",    id: \"11XbibwprUYS6eF307UcKd3LAYbsFfUif\" },\n  { name: \"images\",   id: \"1I3atrhV-X3pe7PWx0FaX9cbWkOwNQDna\" },\n  { name: \"script\",   id: \"1KolOwg6TVrwP93-_NiLxmTaXMKiLOuhS\" },\n  { name: \"category\", id: \"1LMgpICYB_-g765Gpuk7rP27eN653Px8d\" },\n  { name: \"metadata\", id: \"1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4\" },\n  { name: \"temp\",     id: \"11gMGGK3UheOxrlO01j5Vw-cNIuSuGMUS\" },\n  \n  // Check folder execution ke time sabse aakhir mein aayega\n];\n\n// N8n node ke liye JSON format mein map kar rahe hain\nconst folders = foldersToProcess.map(folder => ({\n  json: { folder_name: folder.name, folder_id: folder.id }\n}));\n\nreturn folders;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -464,
+        -528
+      ],
+      "id": "4fe045f4-568b-4593-9be4-a2051dcce45f",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "=",
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "={{ $json.folder_id }}",
+            "mode": ""
+          },
+          "whatToSearch": "all",
+          "fileTypes": [
+            "*"
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -288,
+        -528
+      ],
+      "id": "0f99d8ff-c35e-4507-bd7e-674b90ea8fba",
+      "name": "Search files and folders",
+      "retryOnFail": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "deleteFile",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -128,
+        -528
+      ],
+      "id": "ba2731e7-c95c-41f4-8e4d-74ff11799723",
+      "name": "Delete a file",
+      "retryOnFail": false,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "hour": 23
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "12ottKokg7ghdXMXv6yfuQZ59LR2ke5Zn",
+          "mode": "list",
+          "cachedResultName": "check",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/12ottKokg7ghdXMXv6yfuQZ59LR2ke5Zn"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        -528
+      ],
+      "id": "81f129d3-fab5-4ff8-8d04-b0ec065fb05c",
+      "name": "Google Drive Trigger",
+      "retryOnFail": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "Delete a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "4541ea22-1345-4de9-a96e-14a133023ade",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a785eff3b98ec7988373389d4de9f75279c9b6c4561e11de5ec7dd62b9ad3fec"
+  },
+  "id": "REFz8eQ3IK7orORy",
+  "tags": []
+}

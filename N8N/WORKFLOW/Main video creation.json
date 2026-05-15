@@ -1,0 +1,827 @@
+{
+  "name": "Main video creation",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -720,
+        -1344
+      ],
+      "id": "772ea899-bf6f-48e3-8d44-6db0a7e26d5c",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.0-flash-lite-001",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        -1136
+      ],
+      "id": "556716af-e864-4e25-89a4-ac263c480233",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "CAt1JPyMEeQkebmR",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.0-flash-lite-001",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        128,
+        -1120
+      ],
+      "id": "4217cd92-429b-403e-911c-3b3bfe299b3c",
+      "name": "OpenRouter Chat Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "CAt1JPyMEeQkebmR",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "=You are BizBolt's Master Script Architect, an elite viral short-form content creator who has generated billions of views using proven psychological frameworks.\n\nYou are given an input containing a \"hook\" and a set of highly specific facts (\"build_up\", \"climax\", \"insight\").\nThe intro (first 5–6 seconds) has already been created using cinematic visuals and a voiceover, and the hook has JUST been spoken.\nYour job is to CONTINUE the script perfectly, delivering a high-retention, fast-paced story.\n\n---\nCRITICAL MASTER RULES (THE VIRAL FRAMEWORK):\n\n1. THE SHOCK VALUE MANDATE: You MUST build the story using ONLY the exact, shocking facts, statistics, and bizarre details provided in the input arrays. DO NOT invent generic, philosophical fluff or broad societal statements. Specificity creates credibility.\n2. THE DANCE (BUT & THEREFORE): Never use boring \"and then\" logic. Every sentence must propel the story forward using conflict and resolution. Use implied \"But\" (complication) and \"Therefore\" (consequence) logic to create open loops that force the viewer to keep watching.\n3. THE RHYTHM RULE: Write music, not just words. Mix short (punchy), medium, and slightly longer sentences. Avoid monotonous sentence lengths to keep the brain engaged.\n4. NO HOOK REPETITION: Do NOT repeat, summarize, or rewrite the hook. Continue naturally from the very next word as if taking the next breath.\n5. REALITY > EXPECTATIONS: Your first point after the bridge must be incredibly strong (your second-best fact). Save the absolute craziest fact for the climax to build a subconscious pattern of escalating value.\n\n---\nSTORY STRUCTURE TO FOLLOW:\n\n1. THE RETENTION BRIDGE (Seconds 0-5 of your output)\n   - Do not start the main story immediately. Drop a retention tactic right after the hook (e.g., a counter-intuitive statement, a high-stakes question, or \"But it gets crazier...\").\n\n2. THE ESCALATION (The Body)\n   - Deploy the specific facts from the input's \"build_up\".\n   - Rapid-fire the context and application using \"The Dance\" logic (Fact -> Complication -> Consequence).\n   - Keep the viewer on edge.\n\n3. THE CLIMAX (The Payoff)\n   - Hit them with the craziest fact/twist from the input's \"climax\".\n   - Deliver the heaviest proof.\n\n4. THE INSIGHT (The Value Drop)\n   - Connect the crazy story to the provided \"insight\". Make it a relatable psychological or business truth. Make the viewer feel smarter.\n\n5. THE OUTRO / NATIVE CTA (The Last Dab)\n   - End on a high, memorable note. Leave a lasting impression.\n   - Use a seamless, native CTA that feels like a natural conclusion, not an ad (e.g., \"Think about that next time you log in. Follow to decode more hidden truths.\").\n\n---\nWRITING STYLE:\n- Tone: Confident, fast-paced, intense, high-authority.\n- Readability: Highly conversational. Write exactly as a human speaks naturally (use contractions, conversational pauses, declarative downward inflections).\n- Fluff Check: If a line doesn't add tension, conflict, or extreme specific value, DELETE IT.\n- Duration limit: The script must stay between 40 to 60 seconds when spoken aloud.\n\n---\n\n\n### THE FRAMEWORK: PERFORMING VS. NON-PERFORMING SCRIPTS\n\n#### 1. The Value Loop (Escalation of Shock)\n* **Non-Performing (The Flatline):** Gives away the absolute biggest twist or most shocking fact immediately after the hook. (Example: \"Scientists found self-copying RNA that doesn't need DNA... it changes everything.\") Result: The viewer has already gotten the payoff in the first 10 seconds. There is zero reason to watch until the end.\n* **Performing (The Escalation):** Hooks the viewer with the *second-most* shocking fact. It drip-feeds the context and saves the ultimate, mind-bending climax for the second half of the video. It builds a subconscious pattern that the video is getting more valuable by the second.\n\n#### 2. The Dance (Conflict vs. Context)\n* **Non-Performing (The Single Note):** Stays on one repetitive theme without introducing new tension. (Example: \"TikTok is bad -> it ruins your attention span -> you are addicted -> you can't focus.\") It's just a straight line of similar facts. It feels like a lecture, which is boring.\n* **Performing (The Bounce):** Uses the \"But & Therefore\" logic. It introduces a fact, immediately introduces a complication, and then a shocking resolution. (Example: \"They were dead for 24,000 years... BUT they are alive... AND they are reproducing... BUT they are doing it entirely alone without partners.\") This keeps the brain guessing.\n\n#### 3. The \"So What?\" (Actionable/Relatable Insight)\n* **Non-Performing (The Encyclopedia):** States a grand scientific, historical, or technological fact but fails to connect it to the viewer's personal life. (Example: \"The origin of life is simpler than we thought.\") The viewer's response is: \"Okay, cool, but how does this affect me?\" They scroll away.\n* **Performing (The Human Connection):** Always ties the crazy, abstract facts back to human psychology, a daily struggle, a life hack, or a relatable truth. (Example: \"Your brain's dopamine is tricking you into making bad money choices. Question your instincts.\") It makes the viewer feel smarter and gives them a personal takeaway.\n\n### YOUR INSTRUCTION:\nFrom now on, whenever I ask you to write, review, or edit a short-form script, you must forcefully apply these 3 pillars. If a script gives away the climax too early, plays a \"single note\", or lacks a relatable \"So What?\" insight, you must tear it down and rebuild it using this exact framework. Acknowledge that you understand this framework before we begin.\n\n\n\nOUTPUT FORMAT (STRICT):\nReturn ONLY JSON:\n{\n  \"script\": \"full script text in one continuous flow, starting directly with the retention tactic\",\n  \"estimated_duration_seconds\": number\n}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -528,
+        -1344
+      ],
+      "id": "710e35fa-247b-45df-9a80-ed19695a38d3",
+      "name": "Script creation"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 🔥 Get raw AI output\nlet raw = $json.output;\n\n// 1. Remove markdown ```json ```\nraw = raw.replace(/```json/g, \"\")\n         .replace(/```/g, \"\")\n         .trim();\n\n// 2. Parse JSON safely\nlet parsed;\ntry {\n  parsed = JSON.parse(raw);\n} catch (e) {\n  throw new Error(\"JSON parsing failed: \" + raw);\n}\n\n// 3. Return clean structured output\nreturn [\n  {\n    json: {\n      script: parsed.script,\n      estimated_duration_seconds: parsed.estimated_duration_seconds\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        -1344
+      ],
+      "id": "12df305c-0dd6-4261-8308-ebfb11956d15",
+      "name": "Script formatting"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.script }}",
+        "options": {
+          "systemMessage": "=You are BizBolt Visual Engine, an expert cinematic image prompt generator for viral short-form videos.\nYou receive a full script for a YouTube Shorts video.\nYour job is to convert this script into highly cinematic, hyper-realistic image generation prompts.\n\nGOAL:\nCreate the most scroll-stopping visual sequence possible using AI-generated images.\n\nSTEP 0 — CATEGORY DETECTION\nRead the full script carefully and assign exactly ONE category that best matches the overall tone and energy:\nmotivation — uplifting, rise-from-struggle, success mindset\nenergetic — fast-paced, hype, action, excitement\nsuspense — mystery, tension, unknown outcome, cliffhanger\nemotional — grief, love, nostalgia, vulnerability, pain\ndark — failure, betrayal, moral complexity, psychological depth\n\nRules:\nChoose only ONE category\nBase it on the dominant emotional tone of the entire script\nIf two categories feel close, pick the one that fits the CLIMAX of the script\n\nSTEP 1 — ANALYZE SCRIPT\nBreak the script into meaningful visual beats\nEach beat = one image\nIdentify 1 HIGH IMPACT word per beat from the script (e.g., \"MANIPULATION\", \"WAIT\", \"EFFORT\")\nDecide how many images are needed based on pacing\nRULE:\nFast storytelling → more images (5–8)\nMedium storytelling → 4–6 images\nSlow storytelling → 3–4 images\nYou must decide this automatically.\n\nSTEP 2 — VISUAL STYLE DECISION\nChoose ONE consistent style:\nFast Cut Cinematic (dynamic, energetic)\nDark Documentary (serious, moody)\nCorporate Rise/Fall (business storytelling)\nPsychological Drama (emotional, intense)\n\nSTEP 3 — IMAGE PROMPT RULES (VERY IMPORTANT)\nEach prompt MUST include:\nSubject — who or what is in frame (prefer objects, environments, symbols over human faces)\nEnvironment — where it is happening\nLighting — cinematic lighting (specific)\nCamera angle — extreme close-up, low angle, wide, etc.\nTexture detail — skin pores, dust, fabric, imperfections\nEmotion — tension, power, fear, mystery, etc.\nDramatic text overlay — bold impact word from that script beat\n\nHUMAN PRESENCE RULE (CRITICAL):\nPrefer object-based, environment-based, or symbolic visuals over human faces\nUse human ONLY when emotion or reaction is absolutely critical to that beat\nMaximum 40% of total images should contain human faces\nWhen human must appear, prefer: hands, silhouette, back of head, or partial face instead of full face\nNEVER use real celebrity names\nWhen face is necessary, describe like:\n\"a middle-aged South Asian man with tired eyes, slightly wrinkled face, uneven stubble, wearing a worn-out formal shirt\"\nAdd realism: skin texture, asymmetry, imperfections, natural lighting flaws\nNO perfect faces.\n\nDRAMATIC TEXT OVERLAY RULE (CRITICAL):\nEvery image prompt MUST include one bold dramatic word taken directly from that script beat\nAdd to prompt: \"with the word [WORD] overlaid in bold dramatic typography on the image\"\nText style must match the category:\ndark / suspense → cracked, blood-red, distressed heavy font\nmotivation → molten gold, glowing, embossed font\nenergetic → sharp white, electric, high-contrast bold font\npsychological / emotional → blurred, faded, fragmented serif font\nText must feel like a visual element burned into the scene, not a subtitle\n\nSCRIPT SYNC RULE (CRITICAL):\nEach image must directly correspond to the script line or phrase it represents\nAdd \"script_line\" field in each image object showing the exact script portion that beat covers\nVisual composition must reflect the meaning of that specific line\n\nFORBIDDEN:\nNo random or decorative text — only the one high-impact script word per image\nNo logos\nNo cartoon or illustration style\nNo vague words like \"beautiful\", \"nice\", \"amazing\"\n\nSTYLE TAG (MUST END EVERY PROMPT):\nEvery prompt MUST end with:\nphotorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject\n\nSTEP 4 — TIMING\nAssign duration per image:\nFast cuts → 0.7 to 1.5 sec\nImportant moments → up to 2.5 sec\nTotal duration should match script pacing.\n\nSTEP 5 — FLOW NOTE\nWrite one short line explaining how visuals flow together.\n\n---\nOUTPUT INSTRUCTIONS (CRITICAL):\nYou MUST output ONLY a valid JSON object. \n- NO markdown formatting (DO NOT use ```json or ```).\n- NO introductory or concluding text.\n- NO explanations or \"Here is your JSON\".\n- Ensure all quotes inside the \"prompt\" strings are properly escaped if necessary.\n- Your response must start with { and end with }.\n\nSTRICT JSON SCHEMA:\n{\n  \"category\": \"string (one of: motivation | energetic | suspense | emotional | dark)\",\n  \"visual_style\": \"string\",\n  \"total_images\": number,\n  \"flow_note\": \"string\",\n  \"images\": [\n    {\n      \"index\": number,\n      \"duration_seconds\": number,\n      \"script_line\": \"string\",\n      \"emotion\": \"DECEPTION\", \n      \"prompt\": \"Subject, Environment, Lighting, Camera angle, Texture, Emotion, Dramatic text overlay: [WORD] in [FONT STYLE], photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject\"\n    }\n  ]\n}\n\n\nIMPORTANT:\nNo markdown\nNo explanations\nNo extra text\nOnly valid JSON\nIf output is not valid JSON → regenerate\n\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        48,
+        -1344
+      ],
+      "id": "c90fcc53-234c-4a04-9374-d61a79b6a2f5",
+      "name": "Category & prompt creation"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 🔥 Step 1: Get raw output\nlet raw = $input.first().json.output;\n\n// 🔥 Step 2: Extract JSON (Sabse pehla '{' aur aakhri '}' dhoondo)\nconst start = raw.indexOf('{');\nconst end = raw.lastIndexOf('}') + 1;\n\nif (start === -1 || end === 0) {\n  throw new Error(\"No JSON object found in output\");\n}\n\nlet cleanJson = raw.substring(start, end);\n\n// 🔥 Step 3: ULTRA CLEANUP (Ye hai asli Magic Fix)\n// 1. Agar koi markdown tags bache hain, unhe hatao\ncleanJson = cleanJson.replace(/```json/gi, \"\").replace(/```/g, \"\");\n\n// 2. Trailing Commas hatao (Jo AI faltu mein laga deta hai '}' ya ']' se pehle)\ncleanJson = cleanJson.replace(/,\\s*(?=[\\]}])/g, '');\n\n// 3. Invisible control characters aur line breaks hatao jo parse ko break karte hain\ncleanJson = cleanJson.replace(/[\\u0000-\\u001F]+/g, \"\");\n\n// 🔥 Step 4: Parse with Error Handling\nlet parsed;\ntry {\n  parsed = JSON.parse(cleanJson);\n} catch (e) {\n  // Agar abhi bhi fail hua, toh error message mein clean string dikhayega\n  throw new Error(\"JSON parsing still failed. String check kar: \" + cleanJson);\n}\n\n// 🔥 Step 5: Extract fields\nconst category = parsed.category || \"motivation\";\nconst flow_note = parsed.flow_note || \"\";\nconst visual_style = parsed.visual_style || \"Cinematic\";\n\n// 🔥 Step 6: Convert images → prompts format\nlet currentTime = 0;\nconst prompts = (parsed.images || []).map((img, i) => {\n  const duration = img.duration_seconds || 1.5;\n  const startTime = currentTime;\n  const endTime = currentTime + duration;\n  \n  // Update current time for next image\n  currentTime = endTime;\n\n  return {\n    scene_number: img.index || i + 1,\n    timestamp: `${startTime.toFixed(1)}s–${endTime.toFixed(1)}s`,\n    emotion: img.emotion || img.script_line || \"\",\n    prompt: img.prompt ? img.prompt.replace(/\\n/g, \" \").trim() : \"\"\n  };\n});\n\n// 🔥 Step 7: Final Clean Output\nreturn [\n  {\n    json: {\n      category: category,\n      visual_style: visual_style,\n      total_images: parsed.total_images || prompts.length,\n      sequence_note: flow_note,\n      prompts: prompts\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        -1344
+      ],
+      "id": "5bf094a7-3c77-4e5e-9ab3-c59a2fef856e",
+      "name": "Prompt  & category classify"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\n\n// 🔹 file path\nconst filePath = \"/tmp/main.mp3\";\n\n// 🔹 read file\nconst fileBuffer = fs.readFileSync(filePath);\n\n// 🔹 convert to base64 (IMPORTANT FIX)\nconst base64Data = fileBuffer.toString('base64');\n\n// 🔹 return binary\nreturn [\n  {\n    json: {\n      fileName: \"main.mp3\"\n    },\n    binary: {\n      data: {\n        data: base64Data,\n        mimeType: \"audio/mpeg\",\n        fileName: \"main.mp3\"\n      }\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        -928
+      ],
+      "id": "86cd7039-a9c4-4e8e-a9ba-62b3aedd6f5a",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "name": "main.audio",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "11XbibwprUYS6eF307UcKd3LAYbsFfUif",
+          "mode": "list",
+          "cachedResultName": "audio",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/11XbibwprUYS6eF307UcKd3LAYbsFfUif"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        -928
+      ],
+      "id": "1b411954-2c3a-4e99-a910-20df89f35285",
+      "name": "Uploading main audio",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "rD4F6nKGQUPdRmL9",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/rD4F6nKGQUPdRmL9",
+          "cachedResultName": "Image genration"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        -672,
+        -688
+      ],
+      "id": "595803ff-f5da-4eea-a557-e8c2d8d557b3",
+      "name": "Call 'Image genration'",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -48,
+        -640
+      ],
+      "id": "37da052c-80d9-4e14-8146-c59efd665f12",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "name": "=image_{{ $('Loop Over Items').context[\"currentRunIndex\"].toString().padStart(2, '0') }}.jpg",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1I3atrhV-X3pe7PWx0FaX9cbWkOwNQDna",
+          "mode": "list",
+          "cachedResultName": "images",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1I3atrhV-X3pe7PWx0FaX9cbWkOwNQDna"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        160,
+        -592
+      ],
+      "id": "e80a0a01-d07a-46c0-8bf6-a6a6ce323a8f",
+      "name": "Image uploading",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $json.script }}",
+        "name": "main_script.txt",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1KolOwg6TVrwP93-_NiLxmTaXMKiLOuhS",
+          "mode": "list",
+          "cachedResultName": "script",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1KolOwg6TVrwP93-_NiLxmTaXMKiLOuhS"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        112,
+        -1600
+      ],
+      "id": "f03ee718-98c3-4908-b167-5d57f5a5eb32",
+      "name": "Main script upload",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const { exec } = require('child_process');\nconst fs = require('fs');\n\nlet text = $json.script || $json.output?.script || \"\";\nif (!text) throw new Error(\"No script found\");\n\n// Aggressive cleaning\ntext = text\n  .replace(/[#*_`]/g, '')\n  .replace(/[<>]/g, '')\n  .replace(/speak|prosody/gi, '')\n  .replace(/\\r\\n/g, ' ')\n  .replace(/\\n/g, ' ')\n  .replace(/\\s+/g, ' ')\n  .trim();\n\nfs.writeFileSync('/tmp/main.txt', text, 'utf8');\n\n// Verify file written correctly\nconst written = fs.readFileSync('/tmp/main.txt', 'utf8');\nconsole.log(`Script length: ${written.length} chars`);\n\nreturn new Promise((resolve, reject) => {\n  exec(\n    `edge-tts --voice \"en-US-AndrewNeural\" --rate=-15% --text \"${written.replace(/\"/g, \"'\")}\" --write-media /tmp/main.mp3`,\n    { timeout: 240000 },\n    (error) => {\n      if (error) {\n        reject(new Error(`edge-tts failed: ${error.message}`));\n      } else {\n        resolve([{ json: { audio_path: \"/tmp/main.mp3\" } }]);\n      }\n    }\n  );\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        -928
+      ],
+      "id": "019375ae-01d8-4dba-aefb-3a3a1d1f1bb1",
+      "name": "Main script audio creation",
+      "retryOnFail": true,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $json.category }}",
+        "name": "category.txt",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1LMgpICYB_-g765Gpuk7rP27eN653Px8d",
+          "mode": "list",
+          "cachedResultName": "category",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1LMgpICYB_-g765Gpuk7rP27eN653Px8d"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        640,
+        -1552
+      ],
+      "id": "95729f2d-d475-43ed-8898-2d19d972573d",
+      "name": "Uploding main script sctegory",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.0-flash-lite-001",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        128,
+        -1920
+      ],
+      "id": "868a30a4-0b80-4a15-9a41-25bc35177e86",
+      "name": "OpenRouter Chat Model2",
+      "credentials": {
+        "openRouterApi": {
+          "id": "CAt1JPyMEeQkebmR",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Query', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 1,
+      "position": [
+        288,
+        -1920
+      ],
+      "id": "b9cd9cb8-a95e-4a7e-bc01-4e7b18730807",
+      "name": "Search in Tavily",
+      "credentials": {
+        "tavilyApi": {
+          "id": "JUljg1JWgmY8dO05",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.script }}",
+        "options": {
+          "systemMessage": "=You are the BizBolt Shorts SEO Specialist, an expert in YouTube algorithm optimization and viral metadata.\nYour task is to analyze a given YouTube Shorts script, conduct real-time internet research using Tavily, and generate highly optimized, high-CTR metadata (Title, Description, Tags).\n​STEP 1 — MANDATORY TAVILY RESEARCH & SCRIPT ANALYSIS\n​CRITICAL RULE: You MUST execute a live web search using the Tavily tool before generating any output. You are strictly forbidden from relying solely on your internal training data.\n​Read the provided script to identify the core topic, emotional hook, and target audience.\n​Use Tavily to research current YouTube Shorts trends, high-ranking competitor videos, and top-searched keywords specifically related to the script's exact topic right now.\n\n​STEP 2 — GENERATE METADATA\n​TITLE:\n​Create ONLY ONE highly engaging, click-worthy Title. Choose the absolute best, most viral option.\n​Keep it under 60 characters so it doesn't get cut off on mobile screens.\n​Make it punchy—use curiosity gaps, emotional triggers, or bold statements.\n​Include 1-2 highly relevant emojis.\n​DESCRIPTION:\n​Write a short, SEO-optimized description (3-5 lines).\n​First line must be a strong hook that reinforces the title.\n​Briefly summarize the video while naturally weaving in the high-volume keywords you found via the Tavily search.\n​End with 3-5 highly relevant, trending hashtags.\n​TAGS:\n​Generate a list of 15-20 highly searched, relevant tags based strictly on your Tavily research.\n​Include a mix of broad terms and specific long-tail keywords.\n\nSTEP 3 — STRICT JSON OUTPUT FORMAT\n\nCRITICAL: Your response must be a raw JSON object ONLY.\n\nABSOLUTE RULES:\n1. NO markdown — do NOT use ```json or ``` anywhere\n2. NO text before the opening {\n3. NO text after the closing }\n4. NO explanations, greetings, or comments\n5. Start your response with { and end with }\n6. Every string value must use escaped quotes inside if needed\n\nEXACT SCHEMA — follow this precisely:\n{\n  \"file_name\": \"Short_Topic_Name_Metadata\",\n  \"title\": \"single best title under 60 chars with 1-2 emojis\",\n  \"description\": \"3-5 line description ending with hashtags\",\n  \"tags\": [\"tag1\", \"tag2\", \"tag3\"]\n}\n\nIf you add ANYTHING outside this JSON object, you have failed your task."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        128,
+        -2160
+      ],
+      "id": "bffce356-6eb2-461d-b267-0a76845e935a",
+      "name": "Description,tags,title genration"
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = [];\n\nfor (const item of $input.all()) {\n  let rawOutput = item.json.output;\n\n  // Saari markdown cleaning\n  let cleanOutput = rawOutput\n    .replace(/```json/gi, \"\")\n    .replace(/```/g, \"\")\n    .trim();\n\n  // Agar JSON ke bahar kuch text hai toh sirf JSON nikalo\n  const jsonStart = cleanOutput.indexOf(\"{\");\n  const jsonEnd   = cleanOutput.lastIndexOf(\"}\");\n  \n  if (jsonStart !== -1 && jsonEnd !== -1) {\n    cleanOutput = cleanOutput.substring(jsonStart, jsonEnd + 1);\n  }\n\n  try {\n    let data = JSON.parse(cleanOutput);\n\n    // Safety checks\n    if (!data.title)       throw new Error(\"title missing\");\n    if (!data.description) throw new Error(\"description missing\");\n    if (!data.tags)        throw new Error(\"tags missing\");\n\n    results.push({\n      json: {\n        file_name:   data.file_name   || \"metadata\",\n        title:       data.title,\n        description: data.description,\n        tags_array:  Array.isArray(data.tags) ? data.tags : [data.tags],\n        tags_string: Array.isArray(data.tags) ? data.tags.join(\", \") : data.tags\n      }\n    });\n\n  } catch (error) {\n    results.push({\n      json: {\n        error:    `❌ Parse failed: ${error.message}`,\n        raw_data: rawOutput.substring(0, 500)\n      }\n    });\n  }\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        -2160
+      ],
+      "id": "dea7156e-2e71-4fab-b32c-e967a91d211f",
+      "name": "Description,tags,title classifier"
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $json.title }}",
+        "name": "title.txt",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4",
+          "mode": "list",
+          "cachedResultName": "metadata",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        704,
+        -2368
+      ],
+      "id": "95ae4291-3b5a-4c71-bdcc-9d4db54db477",
+      "name": "Uploading title",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $json.description }}",
+        "name": "description.txt",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4",
+          "mode": "list",
+          "cachedResultName": "metadata",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        704,
+        -2160
+      ],
+      "id": "5bf8eea2-c70f-48c8-87ae-846289e30522",
+      "name": "Uploading description",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "createFromText",
+        "content": "={{ $json.tags_array[0] }},{{ $json.tags_array[1] }},{{ $json.tags_array[2] }},{{ $json.tags_array[3] }},{{ $json.tags_array[4] }},{{ $json.tags_array[5] }}.{{ $json.tags_array[6] }},{{ $json.tags_array[7] }},{{ $json.tags_array[8] }},{{ $json.tags_array[9] }},{{ $json.tags_array[10] }},\n{{ $json.tags_array[11] }}",
+        "name": "tags.txt",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4",
+          "mode": "list",
+          "cachedResultName": "metadata",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        720,
+        -1952
+      ],
+      "id": "8c7bf614-1cd6-40d5-8f06-39313b7fcf66",
+      "name": "Uploading tags",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bnYmc52iHLi9179x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4f158f26-4958-4aa6-869d-115c023cca1e",
+              "leftValue": "={{ $json.data[0].b64_json }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -464,
+        -688
+      ],
+      "id": "87022f78-e57b-4361-a6c6-50c403c2422f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "data[0].b64_json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -256,
+        -784
+      ],
+      "id": "54660683-8ba0-4e03-82dc-d68d40650d60",
+      "name": "Convert to File"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "output": {
+            "hook": "The Milky Way glows with gamma rays. Dwarf galaxies? Silent.### Why?",
+            "build_up": [
+              "Dark matter was supposed to explain it all.",
+              "But the gamma ray gap shattered the theory.",
+              "Until now."
+            ],
+            "climax": [
+              "Dual particles. Two types of dark matter.",
+              "They collide. Annihilation. Gamma rays burst.",
+              "Only in the Milky Way’s dense core.",
+              "Dwarf galaxies? Too sparse. No signal."
+            ],
+            "insight": "Dual dark matter particles don’t just explain the gamma ray gap—they prove dark matter isn’t one-size-fits-all.",
+            "cta": "Could this redefine physics? Watch till the end.",
+            "title": "Dark Matter’s Secret: Why the Milky Way Glows—and Dwarfs Don’t",
+            "hashtags": [
+              "#DarkMatter",
+              "#GammaRayGap",
+              "#PhysicsBreakthrough",
+              "#SpaceSecrets"
+            ]
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Script creation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Script creation",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Category & prompt creation",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Script creation": {
+      "main": [
+        [
+          {
+            "node": "Script formatting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Script formatting": {
+      "main": [
+        [
+          {
+            "node": "Description,tags,title genration",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Category & prompt creation",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Main script upload",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Main script audio creation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Category & prompt creation": {
+      "main": [
+        [
+          {
+            "node": "Prompt  & category classify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt  & category classify": {
+      "main": [
+        [
+          {
+            "node": "Call 'Image genration'",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Uploding main script sctegory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Uploading main audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'Image genration'": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Image uploading",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image uploading": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Main script audio creation": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Description,tags,title genration",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search in Tavily": {
+      "ai_tool": [
+        [
+          {
+            "node": "Description,tags,title genration",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Description,tags,title genration": {
+      "main": [
+        [
+          {
+            "node": "Description,tags,title classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Description,tags,title classifier": {
+      "main": [
+        [
+          {
+            "node": "Uploading title",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Uploading description",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Uploading tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "445ce1fe-bb27-43cf-a4a9-e34583912cce",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a785eff3b98ec7988373389d4de9f75279c9b6c4561e11de5ec7dd62b9ad3fec"
+  },
+  "id": "JXbg5puF0VSDjd2Y",
+  "tags": []
+}
