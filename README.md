@@ -272,3 +272,7 @@ autonomous YouTube channels — from topic research to published video.
 
 📄 License
 MIT — use it, fork it, build on it.
+
+
+
+"This system is actively used to run a live YouTube channel (@bizbolt-j9g) and serves as a free template for creators globally. The entire stack costs ₹0/month making it accessible to creators in developing markets."
