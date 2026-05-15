@@ -41,7 +41,7 @@ drive_service, youtube_service = get_services()
 print("✅ Authenticated")
 
 # ── 2. DRIVE HELPERS ─────────────────────────────────────────
-MAIN_FOLDER_ID = "1GpGEuFxkYXYQnMFuD1qz-zBKj9NmJQbE"
+MAIN_FOLDER_ID = os.environ["MAIN_FOLDER_ID"]
 
 def get_folder_id(name, parent_id=MAIN_FOLDER_ID):
     results = drive_service.files().list(
