@@ -192,7 +192,7 @@ Import all 5 workflow JSONs from the `/n8n/` folder into your N8N instance.
 
 **Step 1 — Clone & configure GitHub**
 
-git clone https://github.com/your-username/BizBolt-Engine
+git clone https://github.com/huzaifasiddiquiuk-ai/BizBolt-Engine/tree/main
 
 Add all 4 secrets to repository settings (table above).
 
