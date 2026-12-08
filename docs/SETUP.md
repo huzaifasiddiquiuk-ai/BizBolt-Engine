@@ -64,21 +64,23 @@ Then enable Actions on the **Actions** tab.
 The n8n host needs `ffmpeg` and `edge-tts` (`pip install edge-tts`), and the Code
 nodes need `NODE_FUNCTION_ALLOW_BUILTIN=child_process,fs`.
 
-1. Import the five files from `n8n/workflows`.
-2. Add credentials: OpenRouter, Tavily, Mistral, Google Drive, Telegram, a header
+1. Install the community node `@tavily/n8n-nodes-tavily`
+   (**Settings > Community nodes**).
+2. Import the five files from `n8n/workflows`.
+3. Add credentials: OpenRouter, Tavily, Mistral, Google Drive, Telegram, a header
    credential for Hugging Face, and a header credential for GitHub (a fine-grained
    token limited to your fork, with **Contents: read and write**).
-3. Replace every `YOUR_..._FOLDER_ID` with the matching Drive folder ID.
-4. Replace `YOUR_GITHUB_USERNAME` in the HTTP Request node of `youtube-automation`.
-5. Re-select the target workflow in each **Execute Workflow** node.
-6. Restrict the Telegram Trigger to your own chat ID.
-7. Activate the workflows.
+4. Replace every `YOUR_..._FOLDER_ID` with the matching Drive folder ID.
+5. Replace `YOUR_GITHUB_USERNAME` in the HTTP Request node of `youtube-automation`.
+6. Re-select the target workflow in each **Execute Workflow** node.
+7. Restrict the Telegram Trigger to your own chat ID.
+8. Activate the workflows.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | "Another run holds the lock" | If no run is active, delete `PIPELINE_RUNNING.lock` from the project folder |
-| `PENDING_YOUTUBE_UPLOAD.mp4` in `video/` | The upload limit was reached. Upload it by hand before the next run |
+| `PENDING_YOUTUBE_UPLOAD.mp4` in `video/` | The upload limit was reached. Upload it by hand, then empty `input/`, `images/`, `audio/`, `metadata/` and `video/` before the next run, or old and new files get mixed |
 | `invalid_grant` | The refresh token expired. Repeat step 1 |
 | Model not found in n8n | Pick a current model in the chat model node |

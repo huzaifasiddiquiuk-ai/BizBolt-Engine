@@ -34,7 +34,7 @@ needed) > Run workflow** and download the video.
 |---|---|
 | `--images DIR` | Your pictures, used in name order |
 | `--script FILE` | Voiceover text, read by Edge TTS and used for captions |
-| `--voice FILE` | Your own recording instead of text to speech |
+| `--voice FILE` | Your own recording instead of text to speech. Without `--script`, this needs Whisper |
 | `--music FILE` | Background music, looped under the voice |
 | `--captions whisper` | Time captions from the audio (`pip install ".[whisper]"`) |
 
