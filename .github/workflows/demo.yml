@@ -38,7 +38,7 @@ jobs:
             cp examples/script.txt script.txt
           fi
           bizbolt-short --images sample_images --script script.txt -o demo.mp4
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: demo-video
           path: demo.mp4
