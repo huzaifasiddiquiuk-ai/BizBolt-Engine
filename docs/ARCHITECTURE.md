@@ -30,6 +30,9 @@ The hand-off to GitHub is a `repository_dispatch` event of type `make_video`.
 | `bizbolt/drive.py` | Authentication and Drive operations |
 | `bizbolt/assets.py` | Downloading images and audio |
 | `bizbolt/media.py` | FFmpeg helpers and timeline maths |
+| `bizbolt/timeline.py` | Camera moves and crossfades |
+| `bizbolt/render.py` | Whisper captions and music mixing |
+| `bizbolt/cli.py` | The `bizbolt-short` command |
 | `bizbolt/subtitles.py` | ASS caption generation |
 
 ## Design notes

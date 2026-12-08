@@ -6,7 +6,8 @@ import tempfile
 
 import requests
 
-from bizbolt import media, subtitles
+from bizbolt import media
+from bizbolt import render as captions
 from bizbolt.drive import drive_from_env, youtube_from_env
 
 LOCK_NAME = "PIPELINE_RUNNING.lock"
@@ -62,17 +63,6 @@ def fetch_inputs(drive, work):
     return paths, metadata
 
 
-def transcribe(model, video, audio_out):
-    media.run(["ffmpeg", "-y", "-i", video, "-vn", "-q:a", "0", audio_out], "Extracting audio")
-    result = model.transcribe(audio_out, word_timestamps=True, language="en")
-    return [
-        {"word": w["word"].strip(), "start": w["start"], "end": w["end"]}
-        for segment in result["segments"]
-        for w in segment.get("words", [])
-        if w["word"].strip()
-    ]
-
-
 def subtitle_segment(model, source, name, work):
     vertical = os.path.join(work, f"{name}_916.mp4")
     scale = (
@@ -84,23 +74,13 @@ def subtitle_segment(model, source, name, work):
          "-c:a", "aac", "-b:a", "320k", vertical],
         f"Converting {name} to 9:16",
     )
-    words = transcribe(model, vertical, os.path.join(work, f"{name}.mp3"))
-    ass = os.path.join(work, f"{name}.ass")
-    with open(ass, "w", encoding="utf-8") as handle:
-        handle.write(subtitles.build_ass(subtitles.group_words(words)))
-    output = os.path.join(work, f"{name}_subbed.mp4")
-    media.run(
-        ["ffmpeg", "-y", "-i", vertical, "-vf", f"ass={ass}", *media.X264,
-         "-c:a", "aac", "-b:a", "320k", "-pix_fmt", "yuv420p", output],
-        f"Burning {name} subtitles",
-    )
-    return output
+    language = os.environ.get("WHISPER_LANGUAGE") or "en"
+    words = captions.transcribe(model, vertical, work, language)
+    return captions.burn_captions(vertical, words, work, name)
 
 
 def render(paths, work):
-    import whisper  # imported late: it is large and only needed here
-
-    model = whisper.load_model("medium")
+    model = captions.load_whisper(os.environ.get("WHISPER_MODEL") or "medium")
     segments = [subtitle_segment(model, paths[n], n, work) for n in ("intro", "main")]
 
     listing = os.path.join(work, "concat.txt")
@@ -112,19 +92,8 @@ def render(paths, work):
          "-pix_fmt", "yuv420p", joined],
         "Joining segments",
     )
-
     output = os.path.join(work, "output_final.mp4")
-    mix = (
-        f"[1:a]volume=0.10,atrim=0:{media.get_duration(joined)},asetpts=PTS-STARTPTS[music];"
-        "[0:a][music]amix=inputs=2:duration=first:dropout_transition=3[aout]"
-    )
-    media.run(
-        ["ffmpeg", "-y", "-i", joined, "-ss", "5", "-i", paths["music"],
-         "-filter_complex", mix, "-map", "0:v", "-map", "[aout]", "-c:v", "copy",
-         "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", output],
-        "Mixing music",
-    )
-    return output
+    return captions.mix_music(joined, paths["music"], output, start=5)
 
 
 def publish(youtube, video, metadata):
@@ -134,7 +103,10 @@ def publish(youtube, video, metadata):
         part="snippet,status",
         body={
             "snippet": metadata,
-            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
+            "status": {
+                "privacyStatus": os.environ.get("YOUTUBE_PRIVACY") or "public",
+                "selfDeclaredMadeForKids": False,
+            },
         },
         media_body=MediaFileUpload(video, mimetype="video/mp4", resumable=True),
     )
