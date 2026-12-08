@@ -127,7 +127,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.github.com/repos/huzaifasiddiquiuk-ai/BizBolt-Engine/dispatches",
+        "url": "https://api.github.com/repos/YOUR_GITHUB_USERNAME/BizBolt-Engine/dispatches",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
@@ -224,7 +224,7 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-2.0-flash-lite-001",
+        "model": "google/gemini-3.5-flash-lite",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
@@ -259,7 +259,6 @@
       ],
       "id": "11ed32d0-bbc6-4bcf-9a53-831bf91bc2cd",
       "name": "Telegram Trigger",
-      "webhookId": "c089bd89-cf35-4bb0-a9c7-3373b564a02c",
       "alwaysOutputData": true,
       "retryOnFail": true,
       "credentials": {
@@ -428,7 +427,7 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -439,8 +438,7 @@
   },
   "versionId": "68254e74-a8a2-4c35-bff4-6448afdad0a1",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "a785eff3b98ec7988373389d4de9f75279c9b6c4561e11de5ec7dd62b9ad3fec"
+    "templateCredsSetupCompleted": true
   },
   "id": "sPG7pHIc6aqcBDXR",
   "tags": []

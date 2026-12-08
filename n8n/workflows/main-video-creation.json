@@ -16,7 +16,7 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-2.0-flash-lite-001",
+        "model": "google/gemini-3.5-flash-lite",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
@@ -36,7 +36,7 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-2.0-flash-lite-001",
+        "model": "google/gemini-3.5-flash-lite",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
@@ -137,10 +137,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "11XbibwprUYS6eF307UcKd3LAYbsFfUif",
+          "value": "YOUR_AUDIO_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "audio",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/11XbibwprUYS6eF307UcKd3LAYbsFfUif"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_AUDIO_FOLDER_ID"
         },
         "options": {}
       },
@@ -212,10 +212,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1I3atrhV-X3pe7PWx0FaX9cbWkOwNQDna",
+          "value": "YOUR_IMAGES_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "images",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1I3atrhV-X3pe7PWx0FaX9cbWkOwNQDna"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_IMAGES_FOLDER_ID"
         },
         "options": {}
       },
@@ -246,10 +246,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1KolOwg6TVrwP93-_NiLxmTaXMKiLOuhS",
+          "value": "YOUR_SCRIPT_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "script",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1KolOwg6TVrwP93-_NiLxmTaXMKiLOuhS"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_SCRIPT_FOLDER_ID"
         },
         "options": {}
       },
@@ -270,7 +270,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const { exec } = require('child_process');\nconst fs = require('fs');\n\nlet text = $json.script || $json.output?.script || \"\";\nif (!text) throw new Error(\"No script found\");\n\n// Aggressive cleaning\ntext = text\n  .replace(/[#*_`]/g, '')\n  .replace(/[<>]/g, '')\n  .replace(/speak|prosody/gi, '')\n  .replace(/\\r\\n/g, ' ')\n  .replace(/\\n/g, ' ')\n  .replace(/\\s+/g, ' ')\n  .trim();\n\nfs.writeFileSync('/tmp/main.txt', text, 'utf8');\n\n// Verify file written correctly\nconst written = fs.readFileSync('/tmp/main.txt', 'utf8');\nconsole.log(`Script length: ${written.length} chars`);\n\nreturn new Promise((resolve, reject) => {\n  exec(\n    `edge-tts --voice \"en-US-AndrewNeural\" --rate=-15% --text \"${written.replace(/\"/g, \"'\")}\" --write-media /tmp/main.mp3`,\n    { timeout: 240000 },\n    (error) => {\n      if (error) {\n        reject(new Error(`edge-tts failed: ${error.message}`));\n      } else {\n        resolve([{ json: { audio_path: \"/tmp/main.mp3\" } }]);\n      }\n    }\n  );\n});"
+        "jsCode": "const { exec } = require('child_process');\nconst fs = require('fs');\n\nlet text = $json.script || $json.output?.script || \"\";\nif (!text) throw new Error(\"No script found\");\n\n// Aggressive cleaning\ntext = text\n  .replace(/[#*_`]/g, '')\n  .replace(/[<>]/g, '')\n  .replace(/speak|prosody/gi, '')\n  .replace(/\\r\\n/g, ' ')\n  .replace(/\\n/g, ' ')\n  .replace(/\\s+/g, ' ')\n  .trim();\n\nfs.writeFileSync('/tmp/main.txt', text, 'utf8');\n\n// Verify file written correctly\nconst written = fs.readFileSync('/tmp/main.txt', 'utf8');\nconsole.log(`Script length: ${written.length} chars`);\n\nreturn new Promise((resolve, reject) => {\n  exec(\n    `edge-tts --voice \"en-US-AndrewNeural\" --rate=-15% --file /tmp/main.txt --write-media /tmp/main.mp3`,\n    { timeout: 240000 },\n    (error) => {\n      if (error) {\n        reject(new Error(`edge-tts failed: ${error.message}`));\n      } else {\n        resolve([{ json: { audio_path: \"/tmp/main.mp3\" } }]);\n      }\n    }\n  );\n});"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -295,10 +295,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1LMgpICYB_-g765Gpuk7rP27eN653Px8d",
+          "value": "YOUR_CATEGORY_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "category",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1LMgpICYB_-g765Gpuk7rP27eN653Px8d"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_CATEGORY_FOLDER_ID"
         },
         "options": {}
       },
@@ -319,7 +319,7 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-2.0-flash-lite-001",
+        "model": "google/gemini-3.5-flash-lite",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
@@ -399,10 +399,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4",
+          "value": "YOUR_METADATA_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "metadata",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_METADATA_FOLDER_ID"
         },
         "options": {}
       },
@@ -433,10 +433,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4",
+          "value": "YOUR_METADATA_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "metadata",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_METADATA_FOLDER_ID"
         },
         "options": {}
       },
@@ -458,7 +458,7 @@
     {
       "parameters": {
         "operation": "createFromText",
-        "content": "={{ $json.tags_array[0] }},{{ $json.tags_array[1] }},{{ $json.tags_array[2] }},{{ $json.tags_array[3] }},{{ $json.tags_array[4] }},{{ $json.tags_array[5] }}.{{ $json.tags_array[6] }},{{ $json.tags_array[7] }},{{ $json.tags_array[8] }},{{ $json.tags_array[9] }},{{ $json.tags_array[10] }},\n{{ $json.tags_array[11] }}",
+        "content": "={{ $json.tags_array[0] }},{{ $json.tags_array[1] }},{{ $json.tags_array[2] }},{{ $json.tags_array[3] }},{{ $json.tags_array[4] }},{{ $json.tags_array[5] }},{{ $json.tags_array[6] }},{{ $json.tags_array[7] }},{{ $json.tags_array[8] }},{{ $json.tags_array[9] }},{{ $json.tags_array[10] }},\n{{ $json.tags_array[11] }}",
         "name": "tags.txt",
         "driveId": {
           "__rl": true,
@@ -467,10 +467,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4",
+          "value": "YOUR_METADATA_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "metadata",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_METADATA_FOLDER_ID"
         },
         "options": {}
       },
@@ -539,40 +539,7 @@
       "name": "Convert to File"
     }
   ],
-  "pinData": {
-    "When Executed by Another Workflow": [
-      {
-        "json": {
-          "output": {
-            "hook": "The Milky Way glows with gamma rays. Dwarf galaxies? Silent.### Why?",
-            "build_up": [
-              "Dark matter was supposed to explain it all.",
-              "But the gamma ray gap shattered the theory.",
-              "Until now."
-            ],
-            "climax": [
-              "Dual particles. Two types of dark matter.",
-              "They collide. Annihilation. Gamma rays burst.",
-              "Only in the Milky Way’s dense core.",
-              "Dwarf galaxies? Too sparse. No signal."
-            ],
-            "insight": "Dual dark matter particles don’t just explain the gamma ray gap—they prove dark matter isn’t one-size-fits-all.",
-            "cta": "Could this redefine physics? Watch till the end.",
-            "title": "Dark Matter’s Secret: Why the Milky Way Glows—and Dwarfs Don’t",
-            "hashtags": [
-              "#DarkMatter",
-              "#GammaRayGap",
-              "#PhysicsBreakthrough",
-              "#SpaceSecrets"
-            ]
-          }
-        },
-        "pairedItem": {
-          "item": 0
-        }
-      }
-    ]
-  },
+  "pinData": {},
   "connections": {
     "When Executed by Another Workflow": {
       "main": [
@@ -811,7 +778,7 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -819,8 +786,7 @@
   },
   "versionId": "445ce1fe-bb27-43cf-a4a9-e34583912cce",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "a785eff3b98ec7988373389d4de9f75279c9b6c4561e11de5ec7dd62b9ad3fec"
+    "templateCredsSetupCompleted": true
   },
   "id": "JXbg5puF0VSDjd2Y",
   "tags": []

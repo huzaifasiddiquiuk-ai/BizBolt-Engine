@@ -55,7 +55,7 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-2.0-flash-001",
+        "model": "google/gemini-3.5-flash-lite",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
@@ -136,10 +136,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1KolOwg6TVrwP93-_NiLxmTaXMKiLOuhS",
+          "value": "YOUR_SCRIPT_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "script",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1KolOwg6TVrwP93-_NiLxmTaXMKiLOuhS"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_SCRIPT_FOLDER_ID"
         },
         "options": {}
       },
@@ -246,10 +246,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1C37M5scT1ijL9ljwdSFLicYiOdcTSVJU",
+          "value": "YOUR_INPUT_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "input",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1C37M5scT1ijL9ljwdSFLicYiOdcTSVJU"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_INPUT_FOLDER_ID"
         },
         "options": {}
       },
@@ -304,10 +304,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "11XbibwprUYS6eF307UcKd3LAYbsFfUif",
+          "value": "YOUR_AUDIO_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "audio",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/11XbibwprUYS6eF307UcKd3LAYbsFfUif"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_AUDIO_FOLDER_ID"
         },
         "options": {}
       },
@@ -341,7 +341,7 @@
     },
     {
       "parameters": {
-        "model": "google/gemini-2.0-flash-lite-001",
+        "model": "google/gemini-3.5-flash-lite",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
@@ -380,18 +380,7 @@
       }
     }
   ],
-  "pinData": {
-    "When Executed by Another Workflow": [
-      {
-        "json": {
-          "query": "dark matter dual particles explain gamma ray gap"
-        },
-        "pairedItem": {
-          "item": 0
-        }
-      }
-    ]
-  },
+  "pinData": {},
   "connections": {
     "Loop Over Items1": {
       "main": [
@@ -585,7 +574,7 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -593,8 +582,7 @@
   },
   "versionId": "a7aa405c-e6d8-4fd0-a89d-7def6e797238",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "a785eff3b98ec7988373389d4de9f75279c9b6c4561e11de5ec7dd62b9ad3fec"
+    "templateCredsSetupCompleted": true
   },
   "id": "pdMxn0bhU6yDNGS4",
   "tags": []
