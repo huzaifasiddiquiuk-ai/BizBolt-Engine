@@ -15,4 +15,7 @@
 - Retired Gemini 2.0 models replaced with `google/gemini-3.5-flash-lite`
 
 ### Added
+- `bizbolt-short`: make a captioned video locally with no account or API key
+- Demo workflow that renders a sample video without any secrets
+- `YOUTUBE_PRIVACY`, `WHISPER_MODEL` and `WHISPER_LANGUAGE` settings
 - Tests, CI, license and project documentation

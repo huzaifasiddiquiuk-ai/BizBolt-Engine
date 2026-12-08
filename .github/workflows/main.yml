@@ -15,6 +15,9 @@ jobs:
       DRIVE_CREDENTIALS: ${{ secrets.DRIVE_CREDENTIALS }}
       YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
       MAIN_FOLDER_ID: ${{ secrets.MAIN_FOLDER_ID }}
+      WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'medium' }}
+      WHISPER_LANGUAGE: ${{ vars.WHISPER_LANGUAGE || 'en' }}
+      YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'public' }}
 
     steps:
       - uses: actions/checkout@v4

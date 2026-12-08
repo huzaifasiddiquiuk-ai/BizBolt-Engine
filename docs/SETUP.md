@@ -49,6 +49,14 @@ In your fork: **Settings > Secrets and variables > Actions**.
 | `MAIN_FOLDER_ID` | ID of the project folder in Drive |
 | `N8N_CLEANUP_WEBHOOK` | Optional URL that receives run status |
 
+Optional settings on the **Variables** tab:
+
+| Variable | Default | Use |
+|---|---|---|
+| `YOUTUBE_PRIVACY` | `public` | Set to `private` for test runs |
+| `WHISPER_MODEL` | `medium` | `small` is faster and less accurate |
+| `WHISPER_LANGUAGE` | `en` | Language of the voiceover |
+
 Then enable Actions on the **Actions** tab.
 
 ## 4. n8n

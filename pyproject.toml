@@ -1,3 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bizbolt-engine"
+version = "1.0.0"
+description = "Turn images and a script into a captioned vertical video, or run the full Shorts pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Huzaifa Siddiqui" }]
+keywords = ["youtube-shorts", "ffmpeg", "captions", "whisper", "n8n", "automation"]
+dependencies = []
+
+[project.optional-dependencies]
+whisper = ["openai-whisper>=20231117"]
+tts = ["edge-tts>=6"]
+
+[project.scripts]
+bizbolt-short = "bizbolt.cli:main"
+
+[project.urls]
+Repository = "https://github.com/huzaifasiddiquiuk-ai/BizBolt-Engine"
+Issues = "https://github.com/huzaifasiddiquiuk-ai/BizBolt-Engine/issues"
+
+[tool.setuptools]
+packages = ["bizbolt"]
+
 [tool.ruff]
 line-length = 100
 

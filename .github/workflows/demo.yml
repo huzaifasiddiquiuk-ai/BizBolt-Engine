@@ -1,0 +1,44 @@
+name: Demo (no accounts needed)
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: Text to turn into a Short
+        required: false
+        default: ""
+  pull_request:
+    paths: ["bizbolt/**", "examples/**", ".github/workflows/demo.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install . pillow edge-tts
+      - run: python examples/make_sample_images.py sample_images
+      - name: Render
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          if [ -n "$SCRIPT" ]; then
+            printf '%s' "$SCRIPT" > script.txt
+          else
+            cp examples/script.txt script.txt
+          fi
+          bizbolt-short --images sample_images --script script.txt -o demo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-video
+          path: demo.mp4

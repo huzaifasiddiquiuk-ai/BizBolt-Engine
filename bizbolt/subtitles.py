@@ -28,6 +28,23 @@ def group_words(words, size=4):
     return chunks
 
 
+def estimate_words(text, duration):
+    """Approximate word timings from the script, weighted by word length.
+
+    A lightweight alternative to Whisper when the script is already known.
+    """
+    words = text.split()
+    if not words:
+        return []
+    weights = [len(w) + 2 for w in words]
+    scale = duration / sum(weights)
+    timed, clock = [], 0.0
+    for word, weight in zip(words, weights, strict=True):
+        timed.append({"word": word, "start": clock, "end": clock + weight * scale})
+        clock += weight * scale
+    return timed
+
+
 def ass_time(seconds):
     total = round(seconds * 100)
     hours, total = divmod(total, 360000)
@@ -39,7 +56,7 @@ def ass_time(seconds):
 def build_ass(chunks):
     lines = [HEADER]
     for start, end, text in chunks:
-        words = text.split()
+        words = text.replace("{", "(").replace("}", ")").replace("\\", "/").split()
         if not words:
             continue
         duration = max(1, int((end - start) * 100))
