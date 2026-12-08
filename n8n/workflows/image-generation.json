@@ -160,59 +160,7 @@
       }
     }
   ],
-  "pinData": {
-    "When Executed by Another Workflow": [
-      {
-        "json": {
-          "category": "emotional",
-          "visual_style": "Psychological Drama",
-          "total_images": 6,
-          "sequence_note": "A series of visuals that slowly tighten, showing the brain's role in self-sabotage, leading to the final revelation of needing to rewrite the script.",
-          "prompts": [
-            {
-              "scene_number": 1,
-              "timestamp": "0.0s–1.5s",
-              "emotion": "But it gets worse… You avoid risks—not because you’re smart—but because your brain thinks it's saving you.",
-              "prompt": "A locked metal safe with a complex lock mechanism, inside a sterile white room. Dramatic overhead lighting casting sharp shadows. Extreme close-up on the lock, showing intricate details and signs of wear. Texture detail of cold metal and dust on the surface. Emotion: confinement, constraint. Dramatic text overlay: AVOID in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
-            },
-            {
-              "scene_number": 2,
-              "timestamp": "1.5s–3.0s",
-              "emotion": "Therefore, that job you didn’t apply for? Your past rejection screamed louder than logic.",
-              "prompt": "A weathered, torn job application form lying on a desk, a red pen marks the spot where an applicant stopped. Dim, warm lighting. Low angle shot, emphasizing the application's importance. Texture on the paper, showing the ink bleeding out because of the rain. Emotion: despair, giving up. Dramatic text overlay: REJECTION in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
-            },
-            {
-              "scene_number": 3,
-              "timestamp": "3.0s–4.0s",
-              "emotion": "Therefore, the side hustle you killed before it started? Fear of repeating history silenced it instantly.",
-              "prompt": "A partially constructed, then abandoned, wooden birdhouse in a dimly lit, dusty work space. One side is unfinished. Focused on the half done bird house. Shadows cast by a single overhead light. Texture: roughness of the wood, dust motes in the air. Emotion: regret, hesitation. Dramatic text overlay: SILENCED in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
-            },
-            {
-              "scene_number": 4,
-              "timestamp": "4.0s–5.5s",
-              "emotion": "Because your brain treats future decisions like a courtroom, your past failure becomes the star witness.",
-              "prompt": "A stark courtroom interior, empty except for a spotlight focused on a single witness chair. Dramatic lighting with strong shadows. The chair is worn-out. Texture: the wood of the chair is worn from use and age. Emotion: accusation, judgment. Dramatic text overlay: FAILURE in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
-            },
-            {
-              "scene_number": 5,
-              "timestamp": "5.5s–7.5s",
-              "emotion": "Here’s the kicker: Your brain prioritizes avoiding pain over seeking success.",
-              "prompt": "A close-up shot of a human brain encased in a glass jar. The brain is pulsating with light, with dark shadows around the jar. Cool, sterile lab lighting. Texture details: subtle imperfections on the glass, reflection of the light in the eyes. Emotion: vulnerability, survival. Dramatic text overlay: PAIN in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
-            },
-            {
-              "scene_number": 6,
-              "timestamp": "7.5s–9.5s",
-              "emotion": "Therefore, you don’t need motivation. You need to rewrite the script.",
-              "prompt": "A hand reaching for a pen to write on a fresh, blank script. Close up of the page with the title \"YOUR LIFE\". Warm, inviting lighting. Texture: the crisp paper, the pen's ink. Emotion: hope, potential for change. Dramatic text overlay: REWRITE in blurred, faded, fragmented serif font, photorealistic, hyper-detailed, cinematic, 9:16 vertical frame, sharp focus on subject"
-            }
-          ]
-        },
-        "pairedItem": {
-          "item": 0
-        }
-      }
-    ]
-  },
+  "pinData": {},
   "connections": {
     "Convert to File": {
       "main": [
@@ -299,16 +247,14 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
   "versionId": "74e82018-4652-443c-bfec-9cac8c508412",
-  "meta": {
-    "instanceId": "a785eff3b98ec7988373389d4de9f75279c9b6c4561e11de5ec7dd62b9ad3fec"
-  },
+  "meta": {},
   "id": "rD4F6nKGQUPdRmL9",
   "tags": []
 }

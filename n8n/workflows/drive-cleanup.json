@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "jsCode": "// Music aur Video folder isme se nikaal diye gaye hain\nconst foldersToProcess = [\n  { name: \"input\",    id: \"1C37M5scT1ijL9ljwdSFLicYiOdcTSVJU\" },\n  { name: \"audio\",    id: \"11XbibwprUYS6eF307UcKd3LAYbsFfUif\" },\n  { name: \"images\",   id: \"1I3atrhV-X3pe7PWx0FaX9cbWkOwNQDna\" },\n  { name: \"script\",   id: \"1KolOwg6TVrwP93-_NiLxmTaXMKiLOuhS\" },\n  { name: \"category\", id: \"1LMgpICYB_-g765Gpuk7rP27eN653Px8d\" },\n  { name: \"metadata\", id: \"1ybPAtK7HizGnp9xKlUnbV0R-md-50-l4\" },\n  { name: \"temp\",     id: \"11gMGGK3UheOxrlO01j5Vw-cNIuSuGMUS\" },\n  \n  // Check folder execution ke time sabse aakhir mein aayega\n];\n\n// N8n node ke liye JSON format mein map kar rahe hain\nconst folders = foldersToProcess.map(folder => ({\n  json: { folder_name: folder.name, folder_id: folder.id }\n}));\n\nreturn folders;\n"
+        "jsCode": "// Music aur Video folder isme se nikaal diye gaye hain\nconst foldersToProcess = [\n  { name: \"input\",    id: \"YOUR_INPUT_FOLDER_ID\" },\n  { name: \"audio\",    id: \"YOUR_AUDIO_FOLDER_ID\" },\n  { name: \"images\",   id: \"YOUR_IMAGES_FOLDER_ID\" },\n  { name: \"script\",   id: \"YOUR_SCRIPT_FOLDER_ID\" },\n  { name: \"category\", id: \"YOUR_CATEGORY_FOLDER_ID\" },\n  { name: \"metadata\", id: \"YOUR_METADATA_FOLDER_ID\" },\n  { name: \"temp\",     id: \"YOUR_TEMP_FOLDER_ID\" },\n  \n  // Check folder execution ke time sabse aakhir mein aayega\n];\n\n// N8n node ke liye JSON format mein map kar rahe hain\nconst folders = foldersToProcess.map(folder => ({\n  json: { folder_name: folder.name, folder_id: folder.id }\n}));\n\nreturn folders;\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -86,10 +86,10 @@
         "triggerOn": "specificFolder",
         "folderToWatch": {
           "__rl": true,
-          "value": "12ottKokg7ghdXMXv6yfuQZ59LR2ke5Zn",
+          "value": "YOUR_CHECK_FOLDER_ID",
           "mode": "list",
           "cachedResultName": "check",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/12ottKokg7ghdXMXv6yfuQZ59LR2ke5Zn"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_CHECK_FOLDER_ID"
         },
         "event": "fileCreated",
         "options": {}
@@ -149,7 +149,7 @@
       ]
     }
   },
-  "active": true,
+  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -157,8 +157,7 @@
   },
   "versionId": "4541ea22-1345-4de9-a96e-14a133023ade",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "a785eff3b98ec7988373389d4de9f75279c9b6c4561e11de5ec7dd62b9ad3fec"
+    "templateCredsSetupCompleted": true
   },
   "id": "REFz8eQ3IK7orORy",
   "tags": []

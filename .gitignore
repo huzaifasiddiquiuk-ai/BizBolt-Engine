@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+credentials*.json
+client_secret*.json
+token*.json
+*.mp4
+*.mp3
+*.wav
