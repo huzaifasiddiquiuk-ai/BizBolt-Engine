@@ -140,8 +140,13 @@ def run_pipeline(drive, youtube):
             if "uploadLimitExceeded" not in str(error):
                 raise
             # Keep the render and all inputs so the upload can be retried.
-            drive.upload(video, PENDING_NAME, drive.folder_id("video"))
-            notify("quota_exceeded", f"Upload limit reached. Saved as video/{PENDING_NAME}")
+            try:
+                drive.upload(video, PENDING_NAME, drive.folder_id("video"))
+                message = f"Upload limit reached. Saved as video/{PENDING_NAME}"
+            except Exception as save_error:
+                message = f"Upload limit reached and the video was not saved: {save_error}"
+            print(message)
+            notify("quota_exceeded", message)
             return
         print(f"Published: https://youtube.com/shorts/{video_id}")
         notify("success", f"Video live: {video_id} | {metadata['title']}")

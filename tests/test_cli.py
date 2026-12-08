@@ -1,5 +1,6 @@
 import shutil
 import subprocess
+import sys
 
 import pytest
 
@@ -25,6 +26,17 @@ def test_caption_text_cannot_inject_ass_markup():
 def test_bad_arguments_are_rejected(argv):
     with pytest.raises(SystemExit):
         cli.parse_args(argv)
+
+
+def test_missing_whisper_fails_before_rendering(tmp_path, monkeypatch):
+    (tmp_path / "a.png").write_bytes(b"x")
+    voice = tmp_path / "v.mp3"
+    voice.write_bytes(b"x")
+    monkeypatch.setitem(sys.modules, "whisper", None)
+    monkeypatch.setattr(cli.timeline, "slideshow", lambda *a: pytest.fail("rendered"))
+    args = cli.parse_args(["--images", str(tmp_path), "--voice", str(voice)])
+    with pytest.raises(RuntimeError, match="Whisper"):
+        cli.make_short(args)
 
 
 @needs_ffmpeg

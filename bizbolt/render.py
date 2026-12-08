@@ -33,10 +33,12 @@ def burn_captions(video, words, work, name="captions"):
     with open(ass, "w", encoding="utf-8") as handle:
         handle.write(subtitles.build_ass(subtitles.group_words(words)))
     output = os.path.join(work, f"{name}_subbed.mp4")
+    # A bare file name avoids escaping problems with drive letters and colons.
     media.run(
-        ["ffmpeg", "-y", "-i", video, "-vf", f"ass={ass}", *media.X264,
-         "-c:a", "aac", "-b:a", "320k", "-pix_fmt", "yuv420p", output],
+        ["ffmpeg", "-y", "-i", os.path.abspath(video), "-vf", f"ass={name}.ass", *media.X264,
+         "-c:a", "aac", "-b:a", "320k", "-pix_fmt", "yuv420p", os.path.abspath(output)],
         f"Burning {name}",
+        cwd=work,
     )
     return output
 

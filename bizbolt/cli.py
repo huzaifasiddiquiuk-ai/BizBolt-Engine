@@ -66,6 +66,9 @@ def make_short(args):
     if not images:
         raise RuntimeError(f"No images in {args.images}")
 
+    # Load before rendering so a missing install fails in seconds, not minutes.
+    model = render.load_whisper(args.whisper_model) if args.captions == "whisper" else None
+
     with tempfile.TemporaryDirectory() as work:
         if args.voice:
             voice = str(args.voice.resolve())
@@ -78,7 +81,6 @@ def make_short(args):
             text = args.script.read_text(encoding="utf-8")
             words = subtitles.estimate_words(text, media.get_duration(voice))
         elif args.captions == "whisper":
-            model = render.load_whisper(args.whisper_model)
             words = render.transcribe(model, video, work, args.language)
         if words:
             video = render.burn_captions(video, words, work)

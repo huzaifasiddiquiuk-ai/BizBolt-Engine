@@ -15,10 +15,10 @@ CENTER_Y = "'(ih-ih/zoom)/2'"
 X264 = ["-c:v", "libx264", "-crf", "15", "-preset", "slow"]
 
 
-def run(cmd, label=""):
+def run(cmd, label="", cwd=None):
     if label:
         print(f"> {label}")
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)
     if result.returncode != 0:
         print(result.stderr[-3000:])
         raise RuntimeError(f"Command failed: {label or cmd[0]}")
