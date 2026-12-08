@@ -1,0 +1,29 @@
+name: Dry run (no upload)
+
+on:
+  push:
+    branches: [dry-run]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt edge-tts pillow pytest
+      - run: python scripts/dry_run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-video
+          path: dry_run_output/dry_run.mp4

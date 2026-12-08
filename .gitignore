@@ -10,3 +10,5 @@ token*.json
 *.mp4
 *.mp3
 *.wav
+dry_run_work/
+dry_run_output/
