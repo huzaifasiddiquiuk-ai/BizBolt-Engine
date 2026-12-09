@@ -103,7 +103,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// 🔥 Step 1: Get raw output\nlet raw = $input.first().json.output;\n\n// 🔥 Step 2: Extract JSON (Sabse pehla '{' aur aakhri '}' dhoondo)\nconst start = raw.indexOf('{');\nconst end = raw.lastIndexOf('}') + 1;\n\nif (start === -1 || end === 0) {\n  throw new Error(\"No JSON object found in output\");\n}\n\nlet cleanJson = raw.substring(start, end);\n\n// 🔥 Step 3: ULTRA CLEANUP (Ye hai asli Magic Fix)\n// 1. Agar koi markdown tags bache hain, unhe hatao\ncleanJson = cleanJson.replace(/```json/gi, \"\").replace(/```/g, \"\");\n\n// 2. Trailing Commas hatao (Jo AI faltu mein laga deta hai '}' ya ']' se pehle)\ncleanJson = cleanJson.replace(/,\\s*(?=[\\]}])/g, '');\n\n// 3. Invisible control characters aur line breaks hatao jo parse ko break karte hain\ncleanJson = cleanJson.replace(/[\\u0000-\\u001F]+/g, \"\");\n\n// 🔥 Step 4: Parse with Error Handling\nlet parsed;\ntry {\n  parsed = JSON.parse(cleanJson);\n} catch (e) {\n  // Agar abhi bhi fail hua, toh error message mein clean string dikhayega\n  throw new Error(\"JSON parsing still failed. String check kar: \" + cleanJson);\n}\n\n// 🔥 Step 5: Extract fields\nconst category = parsed.category || \"motivation\";\nconst flow_note = parsed.flow_note || \"\";\nconst visual_style = parsed.visual_style || \"Cinematic\";\n\n// 🔥 Step 6: Convert images → prompts format\nlet currentTime = 0;\nconst prompts = (parsed.images || []).map((img, i) => {\n  const duration = img.duration_seconds || 1.5;\n  const startTime = currentTime;\n  const endTime = currentTime + duration;\n  \n  // Update current time for next image\n  currentTime = endTime;\n\n  return {\n    scene_number: img.index || i + 1,\n    timestamp: `${startTime.toFixed(1)}s–${endTime.toFixed(1)}s`,\n    emotion: img.emotion || img.script_line || \"\",\n    prompt: img.prompt ? img.prompt.replace(/\\n/g, \" \").trim() : \"\"\n  };\n});\n\n// 🔥 Step 7: Final Clean Output\nreturn [\n  {\n    json: {\n      category: category,\n      visual_style: visual_style,\n      total_images: parsed.total_images || prompts.length,\n      sequence_note: flow_note,\n      prompts: prompts\n    }\n  }\n];\n"
+        "jsCode": "// 🔥 Step 1: Get raw output\nlet raw = $input.first().json.output;\n\n// Step 2: Extract JSON between the first '{' and the last '}'\nconst start = raw.indexOf('{');\nconst end = raw.lastIndexOf('}') + 1;\n\nif (start === -1 || end === 0) {\n  throw new Error(\"No JSON object found in output\");\n}\n\nlet cleanJson = raw.substring(start, end);\n\n// Step 3: Clean up the JSON text\n// 1. Remove leftover markdown tags\ncleanJson = cleanJson.replace(/```json/gi, \"\").replace(/```/g, \"\");\n\n// 2. Remove trailing commas before '}' or ']'\ncleanJson = cleanJson.replace(/,\\s*(?=[\\]}])/g, '');\n\n// 3. Remove control characters and line breaks that break parsing\ncleanJson = cleanJson.replace(/[\\u0000-\\u001F]+/g, \"\");\n\n// 🔥 Step 4: Parse with Error Handling\nlet parsed;\ntry {\n  parsed = JSON.parse(cleanJson);\n} catch (e) {\n  // If parsing still fails, show the cleaned string in the error\n  throw new Error(\"JSON parsing still failed. String check kar: \" + cleanJson);\n}\n\n// 🔥 Step 5: Extract fields\nconst category = parsed.category || \"motivation\";\nconst flow_note = parsed.flow_note || \"\";\nconst visual_style = parsed.visual_style || \"Cinematic\";\n\n// 🔥 Step 6: Convert images → prompts format\nlet currentTime = 0;\nconst prompts = (parsed.images || []).map((img, i) => {\n  const duration = img.duration_seconds || 1.5;\n  const startTime = currentTime;\n  const endTime = currentTime + duration;\n  \n  // Update current time for next image\n  currentTime = endTime;\n\n  return {\n    scene_number: img.index || i + 1,\n    timestamp: `${startTime.toFixed(1)}s–${endTime.toFixed(1)}s`,\n    emotion: img.emotion || img.script_line || \"\",\n    prompt: img.prompt ? img.prompt.replace(/\\n/g, \" \").trim() : \"\"\n  };\n});\n\n// 🔥 Step 7: Final Clean Output\nreturn [\n  {\n    json: {\n      category: category,\n      visual_style: visual_style,\n      total_images: parsed.total_images || prompts.length,\n      sequence_note: flow_note,\n      prompts: prompts\n    }\n  }\n];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -166,7 +166,7 @@
           "value": "rD4F6nKGQUPdRmL9",
           "mode": "list",
           "cachedResultUrl": "/workflow/rD4F6nKGQUPdRmL9",
-          "cachedResultName": "Image genration"
+          "cachedResultName": "Image generation"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -186,7 +186,7 @@
         -688
       ],
       "id": "595803ff-f5da-4eea-a557-e8c2d8d557b3",
-      "name": "Call 'Image genration'",
+      "name": "Call 'Image generation'",
       "alwaysOutputData": true
     },
     {
@@ -376,7 +376,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const results = [];\n\nfor (const item of $input.all()) {\n  let rawOutput = item.json.output;\n\n  // Saari markdown cleaning\n  let cleanOutput = rawOutput\n    .replace(/```json/gi, \"\")\n    .replace(/```/g, \"\")\n    .trim();\n\n  // Agar JSON ke bahar kuch text hai toh sirf JSON nikalo\n  const jsonStart = cleanOutput.indexOf(\"{\");\n  const jsonEnd   = cleanOutput.lastIndexOf(\"}\");\n  \n  if (jsonStart !== -1 && jsonEnd !== -1) {\n    cleanOutput = cleanOutput.substring(jsonStart, jsonEnd + 1);\n  }\n\n  try {\n    let data = JSON.parse(cleanOutput);\n\n    // Safety checks\n    if (!data.title)       throw new Error(\"title missing\");\n    if (!data.description) throw new Error(\"description missing\");\n    if (!data.tags)        throw new Error(\"tags missing\");\n\n    results.push({\n      json: {\n        file_name:   data.file_name   || \"metadata\",\n        title:       data.title,\n        description: data.description,\n        tags_array:  Array.isArray(data.tags) ? data.tags : [data.tags],\n        tags_string: Array.isArray(data.tags) ? data.tags.join(\", \") : data.tags\n      }\n    });\n\n  } catch (error) {\n    results.push({\n      json: {\n        error:    `❌ Parse failed: ${error.message}`,\n        raw_data: rawOutput.substring(0, 500)\n      }\n    });\n  }\n}\n\nreturn results;"
+        "jsCode": "const results = [];\n\nfor (const item of $input.all()) {\n  let rawOutput = item.json.output;\n\n  // Strip all markdown\n  let cleanOutput = rawOutput\n    .replace(/```json/gi, \"\")\n    .replace(/```/g, \"\")\n    .trim();\n\n  // If there is text outside the JSON, keep only the JSON\n  const jsonStart = cleanOutput.indexOf(\"{\");\n  const jsonEnd   = cleanOutput.lastIndexOf(\"}\");\n  \n  if (jsonStart !== -1 && jsonEnd !== -1) {\n    cleanOutput = cleanOutput.substring(jsonStart, jsonEnd + 1);\n  }\n\n  try {\n    let data = JSON.parse(cleanOutput);\n\n    // Safety checks\n    if (!data.title)       throw new Error(\"title missing\");\n    if (!data.description) throw new Error(\"description missing\");\n    if (!data.tags)        throw new Error(\"tags missing\");\n\n    results.push({\n      json: {\n        file_name:   data.file_name   || \"metadata\",\n        title:       data.title,\n        description: data.description,\n        tags_array:  Array.isArray(data.tags) ? data.tags : [data.tags],\n        tags_string: Array.isArray(data.tags) ? data.tags.join(\", \") : data.tags\n      }\n    });\n\n  } catch (error) {\n    results.push({\n      json: {\n        error:    `❌ Parse failed: ${error.message}`,\n        raw_data: rawOutput.substring(0, 500)\n      }\n    });\n  }\n}\n\nreturn results;"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -626,7 +626,7 @@
       "main": [
         [
           {
-            "node": "Call 'Image genration'",
+            "node": "Call 'Image generation'",
             "type": "main",
             "index": 0
           },
@@ -649,7 +649,7 @@
         ]
       ]
     },
-    "Call 'Image genration'": {
+    "Call 'Image generation'": {
       "main": [
         [
           {

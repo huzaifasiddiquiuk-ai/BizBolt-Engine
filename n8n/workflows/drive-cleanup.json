@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "jsCode": "// Music aur Video folder isme se nikaal diye gaye hain\nconst foldersToProcess = [\n  { name: \"input\",    id: \"YOUR_INPUT_FOLDER_ID\" },\n  { name: \"audio\",    id: \"YOUR_AUDIO_FOLDER_ID\" },\n  { name: \"images\",   id: \"YOUR_IMAGES_FOLDER_ID\" },\n  { name: \"script\",   id: \"YOUR_SCRIPT_FOLDER_ID\" },\n  { name: \"category\", id: \"YOUR_CATEGORY_FOLDER_ID\" },\n  { name: \"metadata\", id: \"YOUR_METADATA_FOLDER_ID\" },\n  { name: \"temp\",     id: \"YOUR_TEMP_FOLDER_ID\" },\n  \n  // Check folder execution ke time sabse aakhir mein aayega\n];\n\n// N8n node ke liye JSON format mein map kar rahe hain\nconst folders = foldersToProcess.map(folder => ({\n  json: { folder_name: folder.name, folder_id: folder.id }\n}));\n\nreturn folders;\n"
+        "jsCode": "// Music and video folders are deliberately excluded\nconst foldersToProcess = [\n  { name: \"input\",    id: \"YOUR_INPUT_FOLDER_ID\" },\n  { name: \"audio\",    id: \"YOUR_AUDIO_FOLDER_ID\" },\n  { name: \"images\",   id: \"YOUR_IMAGES_FOLDER_ID\" },\n  { name: \"script\",   id: \"YOUR_SCRIPT_FOLDER_ID\" },\n  { name: \"category\", id: \"YOUR_CATEGORY_FOLDER_ID\" },\n  { name: \"metadata\", id: \"YOUR_METADATA_FOLDER_ID\" },\n  { name: \"temp\",     id: \"YOUR_TEMP_FOLDER_ID\" },\n  \n  // The check folder is processed last\n];\n\n// Map to the item format n8n expects\nconst folders = foldersToProcess.map(folder => ({\n  json: { folder_name: folder.name, folder_id: folder.id }\n}));\n\nreturn folders;\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,

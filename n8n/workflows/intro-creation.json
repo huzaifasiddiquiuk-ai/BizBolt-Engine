@@ -196,7 +196,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const input = $input.first().json.output;\n\n// Total images\nconst totalMatch = input.match(/TOTAL IMAGES:\\s*(\\d+)/);\nconst totalImages = totalMatch ? parseInt(totalMatch[1]) : 0;\n\n// Color grade\nconst colorMatch = input.match(/COLOR GRADE CHOSEN:\\s*(.+)/);\nconst colorGrade = colorMatch ? colorMatch[1].trim() : '';\n\n// Sequence note\nconst noteMatch = input.match(/IMAGE SEQUENCE NOTE:\\s*([\\s\\S]*?)$/);\nconst sequenceNote = noteMatch ? noteMatch[1].trim() : '';\n\n// Scene regex — actual format ke hisab se\nconst sceneRegex = /\\[SCENE\\s+(\\d+)\\]\\s*[—\\-]+\\s*\\[([^\\]]+)\\]\\s*[—\\-]+\\s*([^\\n]+)\\s*\\nPROMPT:\\s*([\\s\\S]*?)(?=\\n\\[SCENE|\\nIMAGE SEQUENCE|$)/g;\n\nconst prompts = [];\nlet match;\n\nwhile ((match = sceneRegex.exec(input)) !== null) {\n  prompts.push({\n    scene_number: parseInt(match[1]),\n    timestamp:    match[2].trim(),\n    emotion:      match[3].trim(),\n    prompt:       match[4].trim()\n  });\n}\n\nreturn {\n  total_images:  totalImages,\n  color_grade:   colorGrade,\n  sequence_note: sequenceNote,\n  prompts:       prompts\n};"
+        "jsCode": "const input = $input.first().json.output;\n\n// Total images\nconst totalMatch = input.match(/TOTAL IMAGES:\\s*(\\d+)/);\nconst totalImages = totalMatch ? parseInt(totalMatch[1]) : 0;\n\n// Color grade\nconst colorMatch = input.match(/COLOR GRADE CHOSEN:\\s*(.+)/);\nconst colorGrade = colorMatch ? colorMatch[1].trim() : '';\n\n// Sequence note\nconst noteMatch = input.match(/IMAGE SEQUENCE NOTE:\\s*([\\s\\S]*?)$/);\nconst sequenceNote = noteMatch ? noteMatch[1].trim() : '';\n\n// Scene regex matching the agent output format\nconst sceneRegex = /\\[SCENE\\s+(\\d+)\\]\\s*[—\\-]+\\s*\\[([^\\]]+)\\]\\s*[—\\-]+\\s*([^\\n]+)\\s*\\nPROMPT:\\s*([\\s\\S]*?)(?=\\n\\[SCENE|\\nIMAGE SEQUENCE|$)/g;\n\nconst prompts = [];\nlet match;\n\nwhile ((match = sceneRegex.exec(input)) !== null) {\n  prompts.push({\n    scene_number: parseInt(match[1]),\n    timestamp:    match[2].trim(),\n    emotion:      match[3].trim(),\n    prompt:       match[4].trim()\n  });\n}\n\nreturn {\n  total_images:  totalImages,\n  color_grade:   colorGrade,\n  sequence_note: sequenceNote,\n  prompts:       prompts\n};"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -214,7 +214,7 @@
           "value": "rD4F6nKGQUPdRmL9",
           "mode": "list",
           "cachedResultUrl": "/workflow/rD4F6nKGQUPdRmL9",
-          "cachedResultName": "Image genration"
+          "cachedResultName": "Image generation"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -270,7 +270,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const { execSync } = require('child_process');\nconst fs = require('fs');\n\nlet text = $json.output.hook;\n\ntext = text\n  .replace(/[#]/g, '')\n  .replace(/[<>]/g, '')\n  .replace(/speak|prosody/gi, '');\n\ntext = text\n  .replace(/\\.\\.\\./g, '... ')\n  .replace(/\\./g, '. ')\n  .replace(/,/g, ', ');\n\nfs.writeFileSync('/tmp/intro.txt', text);\n\nexecSync(`edge-tts --voice \"en-US-AndrewNeural\" --rate=-15% --file /tmp/intro.txt --write-media /tmp/intro_raw.mp3`);\n\n// Trailing silence trim karo — silenceremove filter\nexecSync(`ffmpeg -y -i /tmp/intro_raw.mp3 -af \"areverse,silenceremove=start_periods=1:start_silence=0.1:start_threshold=-40dB,areverse\" /tmp/intro.mp3`);\n\nreturn [\n  {\n    json: {\n      audio_path: \"/tmp/intro.mp3\"\n    }\n  }\n];"
+        "jsCode": "const { execSync } = require('child_process');\nconst fs = require('fs');\n\nlet text = $json.output.hook;\n\ntext = text\n  .replace(/[#]/g, '')\n  .replace(/[<>]/g, '')\n  .replace(/speak|prosody/gi, '');\n\ntext = text\n  .replace(/\\.\\.\\./g, '... ')\n  .replace(/\\./g, '. ')\n  .replace(/,/g, ', ');\n\nfs.writeFileSync('/tmp/intro.txt', text);\n\nexecSync(`edge-tts --voice \"en-US-AndrewNeural\" --rate=-15% --file /tmp/intro.txt --write-media /tmp/intro_raw.mp3`);\n\n// Trim trailing silence with the silenceremove filter\nexecSync(`ffmpeg -y -i /tmp/intro_raw.mp3 -af \"areverse,silenceremove=start_periods=1:start_silence=0.1:start_threshold=-40dB,areverse\" /tmp/intro.mp3`);\n\nreturn [\n  {\n    json: {\n      audio_path: \"/tmp/intro.mp3\"\n    }\n  }\n];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
