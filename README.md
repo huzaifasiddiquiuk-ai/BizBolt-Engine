@@ -9,8 +9,10 @@ FFmpeg. An optional n8n and GitHub Actions pipeline generates assets, stages the
 Google Drive, and uploads the rendered video to YouTube.
 
 <p align="center">
-  <img src="docs/assets/demo.gif" width="288" alt="BizBolt demo showing moving artwork, crossfades, and highlighted word-timed captions">
+  <img src="docs/assets/demo.gif" width="270" alt="BizBolt sample video with word-timed captions">
 </p>
+
+<p align="center"><sub>Rendered with <code>bizbolt-short</code> using the sample artwork and script in <a href="examples">examples</a>.</sub></p>
 
 ## Run the offline demo
 
@@ -27,11 +29,10 @@ Use **Actions → Offline demo** to run the same example on GitHub and download 
 The workflow also accepts custom narration text for an optional online Edge TTS run.
 
 <details>
-<summary>Recreate the README GIF</summary>
+<summary>Generate a GIF from the offline demo</summary>
 
-Install DejaVu Sans to match the preview's typography. The offline demo renders
-the generated artwork and supplied word timings. FFmpeg scales the resulting MP4
-and encodes it as a looping 288×512 GIF.
+Install DejaVu Sans for the demo's caption typography. This example renders
+generated artwork and supplied word timings, then encodes a looping 288×512 GIF.
 
 ```bash
 python -m pip install . Pillow
@@ -40,7 +41,8 @@ python examples/make_sample_images.py "$demo_work/images"
 python examples/offline_demo.py --images "$demo_work/images" -o "$demo_work/demo.mp4"
 ffmpeg -y -i "$demo_work/demo.mp4" -an \
   -vf 'fps=10,scale=288:512:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle' \
-  -loop 0 docs/assets/demo.gif
+  -loop 0 "$demo_work/demo.gif"
+printf '%s\n' "$demo_work/demo.gif"
 ```
 
 </details>
