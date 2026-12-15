@@ -4,19 +4,24 @@ import shutil
 import subprocess
 import sys
 import types
+from contextlib import nullcontext
 
 import pytest
+from googleapiclient.errors import HttpError
+from httplib2 import Response
 
-import combine
 import intro_video
 import main_video
-from bizbolt import media
+from bizbolt import media, pipeline, stages
+from bizbolt import publish as combine
 
-pytestmark = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="FFmpeg not installed")
+pytestmark = pytest.mark.skipif(
+    not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="FFmpeg not installed"
+)
 
 
 class FakeDrive:
-    root_id = "root"
+    project_id = root_id = "root"
 
     def __init__(self, store):
         self.store = store
@@ -31,7 +36,7 @@ class FakeDrive:
         self.files.setdefault(folder, {})[name] = str(path)
 
     def folder_id(self, name, parent_id=None):
-        return f"{parent_id}/{name}" if parent_id else name
+        return f"{parent_id}/{name}" if parent_id and parent_id != self.root_id else name
 
     def list_files(self, folder):
         return [{"id": f"{folder}|{n}", "name": n} for n in sorted(self.files.get(folder, {}))]
@@ -56,16 +61,9 @@ class FakeDrive:
     def upload(self, path, name, folder, **_):
         self.put(folder, name, source=path)
 
-    def create_empty(self, name, folder):
-        self.put(folder, name)
-        return f"{folder}|{name}"
-
-    def delete(self, file_id):
+    def trash(self, file_id):
         folder, name = file_id.split("|")
         del self.files[folder][name]
-
-    def clear(self, folder):
-        self.files[folder] = {}
 
 
 def ffmpeg(*args):
@@ -95,45 +93,78 @@ def drive(tmp_path):
 @pytest.mark.parametrize("quota_hit", [False, True])
 def test_full_pipeline(drive, monkeypatch, quota_hit):
     word = {"word": "hello", "start": 0.0, "end": 1.0}
-    model = types.SimpleNamespace(
-        transcribe=lambda *a, **k: {"segments": [{"words": [word]}]}
-    )
+    model = types.SimpleNamespace(transcribe=lambda *a, **k: {"segments": [{"words": [word]}]})
     monkeypatch.setitem(
-        sys.modules, "whisper", types.SimpleNamespace(load_model=lambda _: model)
+        sys.modules,
+        "whisper",
+        types.SimpleNamespace(
+            load_model=lambda *a, **k: model, available_models=lambda: ["medium"]
+        ),
     )
-    for module in (intro_video, main_video, combine):
+    for module in (stages, combine, pipeline):
         monkeypatch.setattr(module, "drive_from_env", lambda: drive)
-    monkeypatch.setattr(combine, "youtube_from_env", lambda: None)
+    for module in (combine, pipeline):
+        monkeypatch.setattr(module, "youtube_from_env", lambda: nullcontext(None))
+    for key in (
+        "BIZBOLT_CLEANUP",
+        "YOUTUBE_PRIVACY",
+        "YOUTUBE_MADE_FOR_KIDS",
+        "WHISPER_MODEL",
+        "N8N_CLEANUP_WEBHOOK",
+    ):
+        monkeypatch.delenv(key, raising=False)
     published = []
 
-    def publish(_, video, metadata):
+    def publish(_, video, metadata, privacy, made_for_kids):
         if quota_hit:
-            raise RuntimeError("uploadLimitExceeded")
-        published.append((media.get_resolution(video), metadata))
+            raise HttpError(
+                Response({"status": "403"}),
+                b'{"error":{"errors":[{"reason":"uploadLimitExceeded"}]}}',
+            )
+        published.append((media.get_resolution(video), metadata, privacy))
+        assert not made_for_kids
+        assert (
+            abs(media.get_duration(video, stream="v:0") - media.get_duration(video, stream="a:0"))
+            <= 2 / media.FPS
+        )
         return "abc"
 
     monkeypatch.setattr(combine, "publish", publish)
 
-    intro_video.main()
-    main_video.main()
+    if quota_hit:
+        pipeline.main()
+    else:
+        intro_video.main()
+        main_video.main()
+        combine.main()
     for name in ("intro_final_video.mp4", "final.mp4"):
         path = drive.files["video"][name]
         assert media.get_resolution(path) == (1080, 1920)
-        video_seconds = float(media.run(
-            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-             "stream=duration", "-of", "csv=p=0", path]
-        ).stdout.strip())
-        # MP3 padding makes the "2 s" voiceover slightly longer than 2 s.
-        audio_seconds = media.get_duration(drive.files["audio"]["main.audio"])
-        assert video_seconds == pytest.approx(audio_seconds, abs=1 / media.FPS)
+        video_seconds = float(
+            media.run(
+                [
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-select_streams",
+                    "v:0",
+                    "-show_entries",
+                    "stream=duration",
+                    "-of",
+                    "csv=p=0",
+                    path,
+                ]
+            ).stdout.strip()
+        )
+        # The input's two seconds are measured after decoding away MP3 padding.
+        assert video_seconds == pytest.approx(2.0, abs=1 / media.FPS)
 
-    combine.main()
-    assert combine.LOCK_NAME not in drive.files["root"]
     if quota_hit:
         assert combine.PENDING_NAME in drive.files["video"]
         assert drive.files["images"]
     else:
         assert published[0][0] == (1080, 1920)
         assert published[0][1]["tags"] == ["a", "b", "Shorts"]
-        assert not drive.files["images"]
-        assert "delete" in drive.files["check"]
+        assert published[0][2] == "private"
+        assert drive.files["images"]
+        assert drive.files["video"]

@@ -1,5 +1,11 @@
-## What and why
+## Change
 
-## Checklist
-- [ ] `ruff check .` and `pytest` pass
-- [ ] No credentials, IDs or pinned data added
+Explain the behavior and which entry points it affects.
+
+## Verification
+
+List checks run and describe any cases that still need a live service or provider account.
+
+- [ ] Changes preserve data and credentials.
+- [ ] User-facing configuration and compatibility changes are documented.
+- [ ] Workflow exports use placeholders and omit private metadata.

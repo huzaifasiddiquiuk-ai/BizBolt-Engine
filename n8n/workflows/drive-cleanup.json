@@ -1,9 +1,9 @@
 {
-  "name": "Delete all raw material",
+  "name": "Drive cleanup (legacy, manual only)",
   "nodes": [
     {
       "parameters": {
-        "jsCode": "// Music and video folders are deliberately excluded\nconst foldersToProcess = [\n  { name: \"input\",    id: \"YOUR_INPUT_FOLDER_ID\" },\n  { name: \"audio\",    id: \"YOUR_AUDIO_FOLDER_ID\" },\n  { name: \"images\",   id: \"YOUR_IMAGES_FOLDER_ID\" },\n  { name: \"script\",   id: \"YOUR_SCRIPT_FOLDER_ID\" },\n  { name: \"category\", id: \"YOUR_CATEGORY_FOLDER_ID\" },\n  { name: \"metadata\", id: \"YOUR_METADATA_FOLDER_ID\" },\n  { name: \"temp\",     id: \"YOUR_TEMP_FOLDER_ID\" },\n  \n  // The check folder is processed last\n];\n\n// Map to the item format n8n expects\nconst folders = foldersToProcess.map(folder => ({\n  json: { folder_name: folder.name, folder_id: folder.id }\n}));\n\nreturn folders;\n"
+        "jsCode": "const enableLegacyCleanup = false;\nif (!enableLegacyCleanup) return [];\n\n// Music and video folders are deliberately excluded\nconst foldersToProcess = [\n  { name: \"input\",    id: \"YOUR_INPUT_FOLDER_ID\" },\n  { name: \"audio\",    id: \"YOUR_AUDIO_FOLDER_ID\" },\n  { name: \"images\",   id: \"YOUR_IMAGES_FOLDER_ID\" },\n  { name: \"script\",   id: \"YOUR_SCRIPT_FOLDER_ID\" },\n  { name: \"category\", id: \"YOUR_CATEGORY_FOLDER_ID\" },\n  { name: \"metadata\", id: \"YOUR_METADATA_FOLDER_ID\" },\n  { name: \"temp\",     id: \"YOUR_TEMP_FOLDER_ID\" },\n  \n  \n];\n\n// Map to the item format n8n expects\nconst folders = foldersToProcess.map(folder => ({\n  json: { folder_name: folder.name, folder_id: folder.id }\n}));\n\nreturn folders;\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -24,7 +24,7 @@
             "value": "={{ $json.folder_id }}",
             "mode": ""
           },
-          "whatToSearch": "all",
+          "whatToSearch": "files",
           "fileTypes": [
             "*"
           ]
@@ -40,13 +40,7 @@
       "id": "0f99d8ff-c35e-4507-bd7e-674b90ea8fba",
       "name": "Search files and folders",
       "retryOnFail": true,
-      "alwaysOutputData": true,
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "bnYmc52iHLi9179x",
-          "name": "Google Drive account"
-        }
-      }
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -56,7 +50,9 @@
           "value": "={{ $json.id }}",
           "mode": "id"
         },
-        "options": {}
+        "options": {
+          "deletePermanently": false
+        }
       },
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
@@ -66,54 +62,20 @@
       ],
       "id": "ba2731e7-c95c-41f4-8e4d-74ff11799723",
       "name": "Delete a file",
-      "retryOnFail": false,
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "bnYmc52iHLi9179x",
-          "name": "Google Drive account"
-        }
-      }
+      "retryOnFail": false
     },
     {
-      "parameters": {
-        "pollTimes": {
-          "item": [
-            {
-              "hour": 23
-            }
-          ]
-        },
-        "triggerOn": "specificFolder",
-        "folderToWatch": {
-          "__rl": true,
-          "value": "YOUR_CHECK_FOLDER_ID",
-          "mode": "list",
-          "cachedResultName": "check",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_CHECK_FOLDER_ID"
-        },
-        "event": "fileCreated",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.googleDriveTrigger",
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -624,
-        -528
+        -300,
+        0
       ],
-      "id": "81f129d3-fab5-4ff8-8d04-b0ec065fb05c",
-      "name": "Google Drive Trigger",
-      "retryOnFail": true,
-      "alwaysOutputData": true,
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "bnYmc52iHLi9179x",
-          "name": "Google Drive account"
-        }
-      },
-      "onError": "continueRegularOutput"
+      "id": "7ac9ecdd-d1c1-4f61-bcb1-efa6e85876a9",
+      "name": "Manual Trigger"
     }
   ],
-  "pinData": {},
   "connections": {
     "Code in JavaScript": {
       "main": [
@@ -137,7 +99,7 @@
         ]
       ]
     },
-    "Google Drive Trigger": {
+    "Manual Trigger": {
       "main": [
         [
           {
@@ -153,12 +115,8 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "executionTimeout": 1800
   },
-  "versionId": "4541ea22-1345-4de9-a96e-14a133023ade",
-  "meta": {
-    "templateCredsSetupCompleted": true
-  },
-  "id": "REFz8eQ3IK7orORy",
   "tags": []
 }

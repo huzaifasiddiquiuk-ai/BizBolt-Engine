@@ -1,9 +1,11 @@
 ---
 name: Feature request
-about: Suggest an improvement
+about: Describe an improvement and the workflow it supports
 labels: enhancement
 ---
 
-**Problem**
+**What are you trying to do?**
 
-**Proposed change**
+**What behavior would help?**
+
+**How could we verify it?**

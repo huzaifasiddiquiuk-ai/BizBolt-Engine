@@ -1,28 +1,38 @@
-"""Fetch the inputs that the n8n workflows leave in Drive."""
+"""Fetch inputs from Drive using generated local filenames."""
 
-import os
+from pathlib import Path
+
+from bizbolt.drive import FOLDER_MIME
+from bizbolt.media import IMAGE_TYPES
 
 
 def download_images(drive, folder_name, work_dir):
-    files = drive.list_files(drive.folder_id(folder_name))
-    images = [f for f in files if f["name"].lower().endswith(".jpg")]
+    files = sorted(drive.list_files(drive.folder_id(folder_name)), key=lambda f: f["name"])
+    images = {}
+    for item in files:
+        suffix = Path(item["name"]).suffix.lower()
+        if suffix in IMAGE_TYPES and item.get("mimeType") != FOLDER_MIME:
+            # Listing order is stable for duplicate names and puts the newest first.
+            images.setdefault(item["name"], (suffix, item["id"]))
     if not images:
-        raise FileNotFoundError(f"No .jpg images in Drive folder: {folder_name}")
+        raise FileNotFoundError(f"No supported images in Drive folder: {folder_name}")
     paths = []
-    for item in images:
-        path = os.path.join(work_dir, os.path.basename(item["name"]))
-        drive.download(item["id"], path)
+    for i, (suffix, file_id) in enumerate(images.values()):
+        path = Path(work_dir) / f"source_{i:03d}{suffix}"
+        drive.download(file_id, path)
         paths.append(path)
-    print(f"Downloaded {len(paths)} images from {folder_name}/")
-    return sorted(paths)
+    return paths
 
 
 def download_audio(drive, keyword, work_dir):
     files = drive.list_files(drive.folder_id("audio"))
-    match = next((f for f in files if keyword in f["name"].lower()), None)
-    if match is None:
-        names = [f["name"] for f in files]
-        raise FileNotFoundError(f"No '{keyword}' audio file. Found: {names}")
-    path = os.path.join(work_dir, f"{keyword}.mp3")
-    drive.download(match["id"], path)
+    matches = [
+        item
+        for item in files
+        if keyword in item["name"].lower() and item.get("mimeType") != FOLDER_MIME
+    ]
+    if not matches:
+        raise FileNotFoundError(f"No '{keyword}' audio file in Drive audio folder")
+    path = Path(work_dir) / "voice.input"
+    drive.download(matches[0]["id"], path)
     return path

@@ -87,8 +87,7 @@
         -1408
       ],
       "id": "5dca5a16-4dd1-4a57-84f9-e155bd11f18d",
-      "name": "Wait",
-      "webhookId": "3715e525-b2b2-4d74-9476-f8705a057b96"
+      "name": "Wait"
     },
     {
       "parameters": {
@@ -138,7 +137,7 @@
           ]
         },
         "options": {
-          "timeout": 180000
+          "timeout": 60000
         }
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -151,16 +150,9 @@
       "name": "HTTP Request",
       "retryOnFail": true,
       "maxTries": 5,
-      "waitBetweenTries": 5000,
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "PkuYn7xVC4l6YIW8",
-          "name": "Hugging image"
-        }
-      }
+      "waitBetweenTries": 5000
     }
   ],
-  "pinData": {},
   "connections": {
     "Convert to File": {
       "main": [
@@ -251,10 +243,8 @@
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "executionTimeout": 1800
   },
-  "versionId": "74e82018-4652-443c-bfec-9cac8c508412",
-  "meta": {},
-  "id": "rD4F6nKGQUPdRmL9",
   "tags": []
 }

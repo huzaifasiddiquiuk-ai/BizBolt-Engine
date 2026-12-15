@@ -13,7 +13,7 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -320,
+        930,
         -272
       ],
       "id": "88643db5-6042-4639-af0a-bc41620f4965",
@@ -33,7 +33,7 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        32,
+        1282,
         -272
       ],
       "id": "e4d9eef8-29fc-4caa-b402-991b07a9a48a",
@@ -48,17 +48,11 @@
       "type": "@tavily/n8n-nodes-tavily.tavilyTool",
       "typeVersion": 1,
       "position": [
-        208,
+        1458,
         -16
       ],
       "id": "98bc8259-2e16-4bbf-8753-9ca7bd5c54ee",
-      "name": "Search in Tavily1",
-      "credentials": {
-        "tavilyApi": {
-          "id": "JUljg1JWgmY8dO05",
-          "name": "Tavily account"
-        }
-      }
+      "name": "Search in Tavily1"
     },
     {
       "parameters": {
@@ -67,7 +61,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        320,
+        1570,
         -272
       ],
       "id": "f089da22-421b-4ef9-9b79-c841bff338c8",
@@ -77,52 +71,23 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "pdMxn0bhU6yDNGS4",
+          "value": "SELECT_INTRO_CREATION",
           "mode": "list",
-          "cachedResultUrl": "/workflow/pdMxn0bhU6yDNGS4",
           "cachedResultName": "Intro creation"
         },
-        "workflowInputs": {
-          "mappingMode": "defineBelow",
-          "value": {},
-          "matchingColumns": [],
-          "schema": [],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": true
-        },
-        "options": {}
+        "options": {
+          "waitForSubWorkflow": true
+        }
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
       "position": [
-        -496,
-        224
+        3370,
+        0
       ],
       "id": "23504f66-3629-45b6-98e2-12a66552c4e0",
-      "name": "Call 'Intro creation'"
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "48077489-8cdb-4a0c-aff4-ca05850387e3",
-              "name": "none",
-              "value": "none",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        -288,
-        224
-      ],
-      "id": "793ec93f-171b-44d4-a8d4-3ebee1df5f7f",
-      "name": "Edit Fields"
+      "name": "Call 'Intro creation'",
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -141,23 +106,19 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"event_type\": \"make_video\"\n}\n",
-        "options": {}
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 60000
+        }
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
       "position": [
-        -64,
-        224
+        3730,
+        0
       ],
       "id": "10b03f28-590d-470a-b152-474c01718f33",
-      "name": "HTTP Request",
-      "credentials": {
-        "httpHeaderAuth": {
-          "id": "pcE1WpLDPN1nEqks",
-          "name": "GitHub huzaifa account"
-        }
-      }
+      "name": "HTTP Request"
     },
     {
       "parameters": {
@@ -168,7 +129,7 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.3,
       "position": [
-        -352,
+        898,
         0
       ],
       "id": "6b5e11ff-7122-4a23-9e64-c9a825f59502",
@@ -187,18 +148,12 @@
       "type": "@tavily/n8n-nodes-tavily.tavilyTool",
       "typeVersion": 1,
       "position": [
-        -240,
+        1010,
         0
       ],
       "id": "fc42c106-bf6e-43e8-a850-85a6239360bf",
       "name": "Tavily",
-      "notesInFlow": true,
-      "credentials": {
-        "tavilyApi": {
-          "id": "JUljg1JWgmY8dO05",
-          "name": "Tavily account"
-        }
-      }
+      "notesInFlow": true
     },
     {
       "parameters": {
@@ -208,19 +163,13 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
       "typeVersion": 1,
       "position": [
-        -48,
+        1202,
         80
       ],
       "id": "2bf385fd-b530-4d2f-a7d1-a03eb58f884f",
       "name": "Mistral Cloud Chat Model",
       "retryOnFail": true,
-      "waitBetweenTries": 5000,
-      "credentials": {
-        "mistralCloudApi": {
-          "id": "9Sb0sYZUtkRkScqx",
-          "name": "Mistral Cloud account"
-        }
-      }
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
@@ -230,17 +179,11 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
       "typeVersion": 1,
       "position": [
-        -480,
+        770,
         -16
       ],
       "id": "495a3ac5-30b6-4c99-9137-e6381be527d0",
-      "name": "OpenRouter Chat Model",
-      "credentials": {
-        "openRouterApi": {
-          "id": "CAt1JPyMEeQkebmR",
-          "name": "OpenRouter account"
-        }
-      }
+      "name": "OpenRouter Chat Model"
     },
     {
       "parameters": {
@@ -261,12 +204,6 @@
       "name": "Telegram Trigger",
       "alwaysOutputData": true,
       "retryOnFail": true,
-      "credentials": {
-        "telegramApi": {
-          "id": "3xud0pt5XMrK5bSp",
-          "name": "YT Automation Bot"
-        }
-      },
       "disabled": true
     },
     {
@@ -285,9 +222,255 @@
       ],
       "id": "e63c2511-a254-4104-85a0-b7a2945971aa",
       "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allowedChat = 'YOUR_TELEGRAM_CHAT_ID';\nif (String($input.first().json.message?.chat?.id) !== allowedChat) return [];\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -750,
+        250
+      ],
+      "id": "06dfdc1b-e00a-43e7-a4c4-2359da9b1be0",
+      "name": "Authorize Telegram"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "name": "=bizbolt-run-{{ $execution.id }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "YOUR_PROJECT_FOLDER_ID",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1750,
+        0
+      ],
+      "id": "933dd2eb-a648-43f7-8d5d-a9f450290ec6",
+      "name": "Create run folder"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "name": "input",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Create run folder').first().json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1930,
+        0
+      ],
+      "id": "034df665-042a-437f-9811-e44a1503b917",
+      "name": "Create input folder"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "name": "images",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Create run folder').first().json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2110,
+        0
+      ],
+      "id": "0065d9a5-17ca-40fa-bb0f-0a41e15fc27d",
+      "name": "Create images folder"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "name": "audio",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Create run folder').first().json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2290,
+        0
+      ],
+      "id": "1040a34f-76b8-4cf7-9cc7-db410ee4f119",
+      "name": "Create audio folder"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "name": "script",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Create run folder').first().json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2470,
+        0
+      ],
+      "id": "2ae405e8-5a11-45d0-9337-035db7e7e93c",
+      "name": "Create script folder"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "name": "video",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Create run folder').first().json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2650,
+        0
+      ],
+      "id": "58e4b162-1a71-4d9b-9c33-f0a6b6332361",
+      "name": "Create video folder"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "name": "category",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Create run folder').first().json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2830,
+        0
+      ],
+      "id": "714db390-d3b6-41bd-b57e-d3db4898236b",
+      "name": "Create category folder"
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "name": "metadata",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Create run folder').first().json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3010,
+        0
+      ],
+      "id": "847e7591-abee-452a-a7dc-1554cf931b26",
+      "name": "Create metadata folder"
+    },
+    {
+      "parameters": {
+        "jsCode": "const folders = {\n  run: $('Create run folder').first().json.id,\n  input: $('Create input folder').first().json.id,\n  images: $('Create images folder').first().json.id,\n  audio: $('Create audio folder').first().json.id,\n  script: $('Create script folder').first().json.id,\n  video: $('Create video folder').first().json.id,\n  category: $('Create category folder').first().json.id,\n  metadata: $('Create metadata folder').first().json.id\n};\nreturn [{ json: { ...$('Code in JavaScript').first().json, folders } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3190,
+        0
+      ],
+      "id": "be2ff9ca-ad77-4c00-91b3-04fd46c1d550",
+      "name": "Prepare intro input"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  event_type: 'make_video',\n  client_payload: { run_folder_id: $('Create run folder').first().json.id }\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3550,
+        0
+      ],
+      "id": "670ac902-1e70-4846-ab67-193444aa1d94",
+      "name": "Dispatch once"
     }
   ],
-  "pinData": {},
   "connections": {
     "AI Agent": {
       "main": [
@@ -326,7 +509,7 @@
       "main": [
         [
           {
-            "node": "Call 'Intro creation'",
+            "node": "Create run folder",
             "type": "main",
             "index": 0
           }
@@ -337,18 +520,7 @@
       "main": [
         [
           {
-            "node": "Edit Fields",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Edit Fields": {
-      "main": [
-        [
-          {
-            "node": "HTTP Request",
+            "node": "Dispatch once",
             "type": "main",
             "index": 0
           }
@@ -408,7 +580,7 @@
       "main": [
         [
           {
-            "node": "AI Agent",
+            "node": "Authorize Telegram",
             "type": "main",
             "index": 0
           }
@@ -425,6 +597,127 @@
           }
         ]
       ]
+    },
+    "Authorize Telegram": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create run folder": {
+      "main": [
+        [
+          {
+            "node": "Create input folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create input folder": {
+      "main": [
+        [
+          {
+            "node": "Create images folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create images folder": {
+      "main": [
+        [
+          {
+            "node": "Create audio folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create audio folder": {
+      "main": [
+        [
+          {
+            "node": "Create script folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create script folder": {
+      "main": [
+        [
+          {
+            "node": "Create video folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create video folder": {
+      "main": [
+        [
+          {
+            "node": "Create category folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create category folder": {
+      "main": [
+        [
+          {
+            "node": "Create metadata folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create metadata folder": {
+      "main": [
+        [
+          {
+            "node": "Prepare intro input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare intro input": {
+      "main": [
+        [
+          {
+            "node": "Call 'Intro creation'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch once": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -434,12 +727,8 @@
     "availableInMCP": false,
     "timeSavedMode": "fixed",
     "timezone": "Asia/Kolkata",
-    "callerPolicy": "workflowsFromSameOwner"
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 1800
   },
-  "versionId": "68254e74-a8a2-4c35-bff4-6448afdad0a1",
-  "meta": {
-    "templateCredsSetupCompleted": true
-  },
-  "id": "sPG7pHIc6aqcBDXR",
   "tags": []
 }

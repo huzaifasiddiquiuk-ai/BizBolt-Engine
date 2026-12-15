@@ -1,13 +1,18 @@
 ---
 name: Bug report
-about: Something does not work
+about: Report a reproducible problem
 labels: bug
 ---
 
-**What happened**
+**Observed behavior**
 
-**What you expected**
+**Expected behavior**
 
-**Which stage** (n8n workflow or script name)
+**Steps to reproduce**
 
-**Log excerpt** (remove tokens and IDs)
+Include the CLI command, API call, or n8n node and use generated inputs if possible.
+
+**Environment and logs**
+
+Include BizBolt version, Python version, OS, FFmpeg version, and a relevant sanitized log.
+Use the private reporting channel in SECURITY.md for security issues.

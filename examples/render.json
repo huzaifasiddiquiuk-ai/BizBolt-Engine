@@ -1,0 +1,17 @@
+{
+  "height": 640,
+  "preset": "veryfast",
+  "crf": 18,
+  "threads": 2,
+  "timeout": 300,
+  "caption": {
+    "font": "Noto Sans",
+    "size": 78,
+    "text_color": "#FFFFFF",
+    "highlight_color": "#62FFE0",
+    "outline_color": "#161616",
+    "outline": 4,
+    "position": 1420,
+    "words_per_caption": 4
+  }
+}
