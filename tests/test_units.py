@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 from unittest.mock import MagicMock
 
 import pytest
@@ -34,7 +35,7 @@ def test_words_are_grouped_and_timed():
 def test_drive_escapes_quotes_in_names():
     service = MagicMock()
     service.files().list().execute.return_value = {"files": []}
-    drive = Drive(lambda: service, "root")
+    drive = Drive(lambda: nullcontext(service), "root")
     drive.find("it's", "root")
     assert "name='it\\'s'" in service.files().list.call_args.kwargs["q"]
     with pytest.raises(FileNotFoundError):

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 (unreleased)
+
+- Added a public local Python API, validated JSON settings, configurable typography,
+  timed Unicode captions, structured CLI logs, and an offline demo.
+- Decode narration before allocating frames. Bound encoding resources and
+  crossfade work, preserve narration through music and caption passes, and
+  replace output atomically after rendering.
+- Make YouTube uploads private by default and Drive cleanup opt-in. Scope
+  producer assets per run and serialize cloud jobs. Preserve rendered media
+  and upload markers when a publish attempt needs review.
+- Expand Python CI, verify wheel and sdist installation, and replace automatic
+  PyPI publishing with distribution artifacts for review.
+
 ## 1.0.0 - 2026-12-08
 
 ### Fixed

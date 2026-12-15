@@ -3,44 +3,50 @@ name: BizBolt Video Maker Engine
 on:
   repository_dispatch:
     types: [make_video]
+  workflow_dispatch:
+    inputs:
+      run_folder_id:
+        description: Drive run folder ID (leave empty for the legacy project layout)
+        required: false
+        type: string
 
 permissions:
   contents: read
 
+concurrency:
+  group: bizbolt-cloud-pipeline
+  queue: max
+
 jobs:
   render-and-upload:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    env:
-      DRIVE_CREDENTIALS: ${{ secrets.DRIVE_CREDENTIALS }}
-      YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
-      MAIN_FOLDER_ID: ${{ secrets.MAIN_FOLDER_ID }}
-      WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'medium' }}
-      WHISPER_LANGUAGE: ${{ vars.WHISPER_LANGUAGE || 'en' }}
-      YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'public' }}
-
     steps:
-      - uses: actions/checkout@v4
-
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Render intro
-        run: python intro_video.py
-
-      - name: Render main segment
-        run: python main_video.py
-
-      - name: Subtitle, mix and publish
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Install CPU-only PyTorch and pipeline dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - name: Render and upload
         env:
+          DRIVE_CREDENTIALS: ${{ secrets.DRIVE_CREDENTIALS }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+          MAIN_FOLDER_ID: ${{ secrets.MAIN_FOLDER_ID }}
           N8N_CLEANUP_WEBHOOK: ${{ secrets.N8N_CLEANUP_WEBHOOK }}
-        run: python combine.py
+          BIZBOLT_RUN_FOLDER_ID: ${{ inputs.run_folder_id || github.event.client_payload.run_folder_id }}
+          BIZBOLT_CLEANUP: ${{ vars.BIZBOLT_CLEANUP || 'false' }}
+          WHISPER_MODEL: ${{ vars.WHISPER_MODEL || 'medium' }}
+          WHISPER_LANGUAGE: ${{ vars.WHISPER_LANGUAGE || 'en' }}
+          YOUTUBE_MADE_FOR_KIDS: ${{ vars.YOUTUBE_MADE_FOR_KIDS || 'false' }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'private' }}
+        run: python pipeline.py

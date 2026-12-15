@@ -1,14 +1,14 @@
-name: Demo (no accounts needed)
+name: Offline demo
 
 on:
   workflow_dispatch:
     inputs:
       script:
-        description: Text to turn into a Short
+        description: Optional narration text for Edge TTS (requires internet)
         required: false
-        default: ""
+        type: string
   pull_request:
-    paths: ["bizbolt/**", "examples/**", ".github/workflows/demo.yml"]
+    paths: ["bizbolt/**", "examples/**", "pyproject.toml", ".github/workflows/demo.yml"]
 
 permissions:
   contents: read
@@ -16,29 +16,33 @@ permissions:
 jobs:
   demo:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install . pillow edge-tts
-      - run: python examples/make_sample_images.py sample_images
-      - name: Render
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m pip install .
+      - name: Render the offline example
+        if: inputs.script == ''
+        run: python examples/offline_demo.py -o demo.mp4
+      - name: Render a supplied script with Edge TTS
+        if: inputs.script != ''
         env:
-          SCRIPT: ${{ inputs.script }}
+          DEMO_SCRIPT: ${{ inputs.script }}
         run: |
-          if [ -n "$SCRIPT" ]; then
-            printf '%s' "$SCRIPT" > script.txt
-          else
-            cp examples/script.txt script.txt
-          fi
-          bizbolt-short --images sample_images --script script.txt -o demo.mp4
-      - uses: actions/upload-artifact@v4
+          python -m pip install ".[tts]" pillow
+          printf '%s' "$DEMO_SCRIPT" > narration.txt
+          python examples/make_sample_images.py demo-images
+          bizbolt-short --images demo-images --script narration.txt --config examples/render.json -o demo.mp4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: demo-video
           path: demo.mp4
+          if-no-files-found: error

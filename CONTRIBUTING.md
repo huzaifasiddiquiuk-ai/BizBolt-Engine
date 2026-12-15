@@ -1,11 +1,26 @@
 # Contributing
 
-Bug reports and pull requests are welcome.
+Open an issue with the problem and a reproducible example for larger changes.
+Branch from `main` and keep changes focused. Follow the
+[code of conduct](CODE_OF_CONDUCT.md).
 
-1. Open an issue first for large changes.
-2. Branch from `main`.
-3. Run `ruff check .` and `pytest` before opening a pull request.
-4. When exporting n8n workflows, remove folder IDs, pinned data and instance IDs.
-   `tests/test_workflows.py` checks for these.
+```bash
+python -m pip install -r requirements-dev.txt
+ruff check .
+python -m pytest -ra
+python -m build
+python -m twine check --strict dist/*
+```
 
-Never commit credentials, tokens or media you do not have the right to share.
+Install FFmpeg, FFprobe and Noto fonts to run the media and text checks.
+Prefer generated or redistributable fixtures. Cloud tests use mocks.
+When updating n8n exports, remove credential bindings, private IDs, pinned
+data, and instance IDs. Document configuration and migration changes where
+developers will use them.
+
+Builds produce a wheel and sdist. Install the wheel in a clean environment,
+change out of the checkout, and run `bizbolt-short --help` and a small render.
+The Verify distribution workflow publishes build artifacts to GitHub Actions
+for review. PyPI uploads require a separate release decision.
+
+[Report security issues privately](SECURITY.md).

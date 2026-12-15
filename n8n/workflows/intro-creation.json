@@ -45,13 +45,7 @@
         288
       ],
       "id": "6791b0c8-f329-4916-83ee-eb4fdaeb331d",
-      "name": "Search in Tavily",
-      "credentials": {
-        "tavilyApi": {
-          "id": "JUljg1JWgmY8dO05",
-          "name": "Tavily account"
-        }
-      }
+      "name": "Search in Tavily"
     },
     {
       "parameters": {
@@ -65,37 +59,24 @@
         592
       ],
       "id": "ac405fc0-a469-4d24-974d-00966666ee0f",
-      "name": "OpenRouter Chat Model1",
-      "credentials": {
-        "openRouterApi": {
-          "id": "CAt1JPyMEeQkebmR",
-          "name": "OpenRouter account"
-        }
-      }
+      "name": "OpenRouter Chat Model1"
     },
     {
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "JXbg5puF0VSDjd2Y",
+          "value": "SELECT_MAIN_VIDEO_CREATION",
           "mode": "list",
-          "cachedResultUrl": "/workflow/JXbg5puF0VSDjd2Y",
           "cachedResultName": "Main video creation"
         },
-        "workflowInputs": {
-          "mappingMode": "defineBelow",
-          "value": {},
-          "matchingColumns": [],
-          "schema": [],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": true
-        },
-        "options": {}
+        "options": {
+          "waitForSubWorkflow": true
+        }
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
       "position": [
-        -640,
+        -440,
         -96
       ],
       "id": "d963aa05-d784-4dec-a68e-6d2340cccff1",
@@ -136,10 +117,8 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "YOUR_SCRIPT_FOLDER_ID",
-          "mode": "list",
-          "cachedResultName": "script",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_SCRIPT_FOLDER_ID"
+          "mode": "id",
+          "value": "={{ $('When Executed by Another Workflow').first().json.folders.script }}"
         },
         "options": {}
       },
@@ -150,13 +129,7 @@
         64
       ],
       "id": "1f0febbb-bc9c-45f3-9498-dd6e9bfeafa2",
-      "name": "Uploading intro script",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "bnYmc52iHLi9179x",
-          "name": "Google Drive account"
-        }
-      }
+      "name": "Uploading intro script"
     },
     {
       "parameters": {
@@ -180,7 +153,6 @@
       "parameters": {
         "promptType": "define",
         "text": "={{ $json.output.hook }}",
-        "hasOutputParser": true,
         "options": {
           "systemMessage": "=You are BizBolt Hook Visualizer, an expert cinematic image prompt engineer.\nYou receive ONE line — the hook of a YouTube Shorts script.\nYour only job is to create the most scroll-stopping, hyper-realistic\nimage generation prompts for that hook's 5–6 seconds only.\n​STEP 1 — ANALYZE THE HOOK\n​Read the hook line carefully. Identify:\n​Core emotion it triggers (shock / curiosity / fear / power / mystery)\n​Key subject (person, object, place, concept, number)\n​Whether it is abstract or concrete\n​What visual would make someone STOP scrolling instantly\n​STEP 2 — DECIDE IMAGE COUNT (Autonomous Decision)\n​Hook plays for 5–6 seconds total. No image limit.\nDecide based on hook's energy amd the time to speak that hook in the video:\n​FAST CUT: 4–8 images, each 0.5–1 sec on screen\nUse when hook is shocking, explosive, high energy\nCreates instant dopamine hit, stops scroll dead\n​SLOW BURN: 1–2 images, each 3–5 sec on screen\nUse when hook is mysterious, eerie, suspenseful\nCreates unease, pulls viewer in\n​MIXED: 3–5 images, mix of quick cuts + one held frame\nUse when hook has a setup and a reveal moment\n​State your decision clearly:\n\"This hook has [X] distinct visual moments. I will generate [X] images.\"\n​STEP 3 — IMAGE PROMPT ENGINEERING\n​For each image, write a prompt using this structure:\n​[SCENE NUMBER] — [TIMESTAMP RANGE] — [EMOTION/TONE]\nPROMPT: [Full image generation prompt]\n​IMAGE PROMPT RULES\n​Hook Relevance & Text Integration:\n​Strict Relevance: Every single image prompt MUST strictly match the context, meaning, and script of the provided hook. Every visual must tie directly to what is being said.\n​Main Topic Text: At least ONE image in the sequence MUST feature the exact name/text of the main topic naturally integrated into the scene (e.g., written on a classified file, glowing on a neon sign, typed on an old computer screen, or engraved on a wall). Use explicit instructions like: \"Bold text reading '[Main Topic]' printed on...\"\n​Style Consistency:\nEvery prompt must end with this style anchor so all images look cohesive:\n\"photorealistic, hyper-detailed, cinematic, 9:16 vertical frame,\nshallow depth of field, color grade: [choose one:\ncold blue-grey for shock/power | desaturated teal for mystery |\nwarm gold for greed/money | washed out whites for crisis |\nwarm amber for victory]\"\n​Prompt must include:\n​Subject: exactly who or what is in frame\n​Environment: where is it set\n​Lighting: golden hour / harsh spotlight / cold neon / pitch black with rim light\n​Camera angle: extreme close-up / low angle / dutch tilt / birds eye / wide\n​Texture detail: skin pores / fabric grain / metal scratches / dust particles\n​Mood: tense / suffocating / triumphant / eerie / raw / electric\n​Realism Rules:\n​Photorealistic only — no illustrations, no art styles\n​Add imperfections — uneven lighting, sweat, worn fabric, cracked surfaces\n​Gritty and raw beats clean and polished every time\n​Think cinematographer, not graphic designer\n​Every frame must feel like a movie still\n​Abstract Hooks — convert to visual metaphors:\n\"Company almost died\" → \"An empty server room, red warning lights,\na single unplugged cable on the floor, dust settling\"\n\"One decision changed everything\" → \"A hand hovering over two folders\non a desk, one labelled with a question mark, harsh spotlight from above\"\n​Forbidden:\n​No text or logos (EXCEPT for the one mandatory image containing the main topic text)\n​No real names or celebrity faces — describe physically:\n\"a man in his 50s, sharp jawline, tired eyes, expensive suit slightly wrinkled\"\n​No vague words: beautiful, nice, stunning, amazing, incredible\n​No cartoon, illustration, or painting style\n​STEP 4 — OUTPUT FORMAT\n\nReturn ONLY this structure. No extra text, no explanation, no deviation:\n\nTOTAL IMAGES: [number]\nCOLOR GRADE CHOSEN: [color grade + reason in one line]\n\n[SCENE 1] — [0s–1s] — [EMOTION/TONE]\nPROMPT: [full prompt here]\n\n[SCENE 2] — [1s–2s] — [EMOTION/TONE]\nPROMPT: [full prompt here]\n\n[continue for all scenes]\n\nIMAGE SEQUENCE NOTE: [one line]\n\nSTRICT FORMAT RULES — NEVER BREAK THESE:\n1. Scene header MUST follow EXACTLY this pattern:\n   [SCENE X] — [Xs–Xs] — [EMOTION]\n   Use em dash (—) not hyphen (-). No variations allowed.\n2. PROMPT: must be on the very next line after scene header. No blank line between them.\n3. One blank line between each scene block.\n4. TOTAL IMAGES line must be first.\n5. COLOR GRADE line must be second.\n6. IMAGE SEQUENCE NOTE must be last line.\n7. No markdown, no bold, no bullets, no numbering outside this format.\n8. Do NOT add any text before TOTAL IMAGES or after IMAGE SEQUENCE NOTE.\n​STRICT RULES\n​These images are ONLY for the first 5–6 seconds — the hook moment\n​Every prompt must be self-contained — image model has no context of others\n​Each image must be able to stand alone AND hit hard in sequence\n​9:16 vertical format is non-negotiable — always include it\n​Think like a film director choosing opening shots of a thriller\n​The most shocking or emotionally heavy image must be the most\ndetailed prompt of the set"
         }
@@ -196,7 +168,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const input = $input.first().json.output;\n\n// Total images\nconst totalMatch = input.match(/TOTAL IMAGES:\\s*(\\d+)/);\nconst totalImages = totalMatch ? parseInt(totalMatch[1]) : 0;\n\n// Color grade\nconst colorMatch = input.match(/COLOR GRADE CHOSEN:\\s*(.+)/);\nconst colorGrade = colorMatch ? colorMatch[1].trim() : '';\n\n// Sequence note\nconst noteMatch = input.match(/IMAGE SEQUENCE NOTE:\\s*([\\s\\S]*?)$/);\nconst sequenceNote = noteMatch ? noteMatch[1].trim() : '';\n\n// Scene regex matching the agent output format\nconst sceneRegex = /\\[SCENE\\s+(\\d+)\\]\\s*[—\\-]+\\s*\\[([^\\]]+)\\]\\s*[—\\-]+\\s*([^\\n]+)\\s*\\nPROMPT:\\s*([\\s\\S]*?)(?=\\n\\[SCENE|\\nIMAGE SEQUENCE|$)/g;\n\nconst prompts = [];\nlet match;\n\nwhile ((match = sceneRegex.exec(input)) !== null) {\n  prompts.push({\n    scene_number: parseInt(match[1]),\n    timestamp:    match[2].trim(),\n    emotion:      match[3].trim(),\n    prompt:       match[4].trim()\n  });\n}\n\nreturn {\n  total_images:  totalImages,\n  color_grade:   colorGrade,\n  sequence_note: sequenceNote,\n  prompts:       prompts\n};"
+        "jsCode": "const input = $input.first().json.output;\n\n// Total images\nconst totalMatch = input.match(/TOTAL IMAGES:\\s*(\\d+)/);\nconst totalImages = totalMatch ? parseInt(totalMatch[1]) : 0;\n\n// Color grade\nconst colorMatch = input.match(/COLOR GRADE CHOSEN:\\s*(.+)/);\nconst colorGrade = colorMatch ? colorMatch[1].trim() : '';\n\n// Sequence note\nconst noteMatch = input.match(/IMAGE SEQUENCE NOTE:\\s*([\\s\\S]*?)$/);\nconst sequenceNote = noteMatch ? noteMatch[1].trim() : '';\n\n// Scene regex matching the agent output format\nconst sceneRegex = /\\[SCENE\\s+(\\d+)\\]\\s*[—\\-]+\\s*\\[([^\\]]+)\\]\\s*[—\\-]+\\s*([^\\n]+)\\s*\\nPROMPT:\\s*([\\s\\S]*?)(?=\\n\\[SCENE|\\nIMAGE SEQUENCE|$)/g;\n\nconst prompts = [];\nlet match;\n\nwhile ((match = sceneRegex.exec(input)) !== null) {\n  prompts.push({\n    scene_number: parseInt(match[1]),\n    timestamp:    match[2].trim(),\n    emotion:      match[3].trim(),\n    prompt:       match[4].trim()\n  });\n}\n\nif (!prompts.length || prompts.length > 20) throw new Error('Expected 1–20 image prompts');\n\nreturn {\n  total_images:  totalImages,\n  color_grade:   colorGrade,\n  sequence_note: sequenceNote,\n  prompts:       prompts\n};"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -211,20 +183,13 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "rD4F6nKGQUPdRmL9",
+          "value": "SELECT_IMAGE_GENERATION",
           "mode": "list",
-          "cachedResultUrl": "/workflow/rD4F6nKGQUPdRmL9",
           "cachedResultName": "Image generation"
         },
-        "workflowInputs": {
-          "mappingMode": "defineBelow",
-          "value": {},
-          "matchingColumns": [],
-          "schema": [],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": true
-        },
-        "options": {}
+        "options": {
+          "waitForSubWorkflow": true
+        }
       },
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
@@ -246,10 +211,8 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "YOUR_INPUT_FOLDER_ID",
-          "mode": "list",
-          "cachedResultName": "input",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_INPUT_FOLDER_ID"
+          "mode": "id",
+          "value": "={{ $('When Executed by Another Workflow').first().json.folders.input }}"
         },
         "options": {}
       },
@@ -260,17 +223,11 @@
         912
       ],
       "id": "88a5dade-d801-480d-9573-2b55092cdfd9",
-      "name": "Intro image upload",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "bnYmc52iHLi9179x",
-          "name": "Google Drive account"
-        }
-      }
+      "name": "Intro image upload"
     },
     {
       "parameters": {
-        "jsCode": "const { execSync } = require('child_process');\nconst fs = require('fs');\n\nlet text = $json.output.hook;\n\ntext = text\n  .replace(/[#]/g, '')\n  .replace(/[<>]/g, '')\n  .replace(/speak|prosody/gi, '');\n\ntext = text\n  .replace(/\\.\\.\\./g, '... ')\n  .replace(/\\./g, '. ')\n  .replace(/,/g, ', ');\n\nfs.writeFileSync('/tmp/intro.txt', text);\n\nexecSync(`edge-tts --voice \"en-US-AndrewNeural\" --rate=-15% --file /tmp/intro.txt --write-media /tmp/intro_raw.mp3`);\n\n// Trim trailing silence with the silenceremove filter\nexecSync(`ffmpeg -y -i /tmp/intro_raw.mp3 -af \"areverse,silenceremove=start_periods=1:start_silence=0.1:start_threshold=-40dB,areverse\" /tmp/intro.mp3`);\n\nreturn [\n  {\n    json: {\n      audio_path: \"/tmp/intro.mp3\"\n    }\n  }\n];"
+        "jsCode": "const { execFileSync } = require('child_process');\nconst fs = require('fs');\nconst text = ($json.output.hook || '').trim();\nif (!text || text.length > 12000) throw new Error('Expected a nonempty narration under 12000 characters');\nconst dir = fs.mkdtempSync('/tmp/bizbolt-');\nconst script = dir + '/script.txt';\nconst audio = dir + '/voice.mp3';\nconst raw = dir + '/raw.mp3';\ntry {\n  fs.writeFileSync(script, text, { encoding: 'utf8', mode: 0o600 });\n  execFileSync('edge-tts', ['--voice', 'en-US-AndrewNeural', '--rate=-15%',\n    '--file', script, '--write-media', raw], { timeout: 120000, stdio: 'ignore' });\n\n  execFileSync('ffmpeg', ['-nostdin', '-y', '-i', raw, '-af',\n    'areverse,silenceremove=start_periods=1:start_silence=0.1:start_threshold=-40dB,areverse',\n    audio], { timeout: 30000, stdio: 'ignore' });\n  return [{ json: {}, binary: { data: {\n    data: fs.readFileSync(audio).toString('base64'),\n    mimeType: 'audio/mpeg', fileName: 'intro.mp3'\n  } } }];\n} finally {\n  fs.rmSync(dir, { recursive: true, force: true });\n}"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -283,19 +240,6 @@
     },
     {
       "parameters": {
-        "jsCode": "const fs = require('fs');\n\n// 🔹 file path\nconst filePath = \"/tmp/intro.mp3\";\n\n// 🔹 read file\nconst fileBuffer = fs.readFileSync(filePath);\n\n// 🔹 convert to base64 (IMPORTANT FIX)\nconst base64Data = fileBuffer.toString('base64');\n\n// 🔹 return binary\nreturn [\n  {\n    json: {\n      fileName: \"intro.mp3\"\n    },\n    binary: {\n      data: {\n        data: base64Data,\n        mimeType: \"audio/mpeg\",\n        fileName: \"intro.mp3\"\n      }\n    }\n  }\n];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -1120,
-        1136
-      ],
-      "id": "2ae9b16a-5ea3-4358-a444-3c59698850cf",
-      "name": "Audio checking"
-    },
-    {
-      "parameters": {
         "name": "intro.audio",
         "driveId": {
           "__rl": true,
@@ -304,10 +248,8 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "YOUR_AUDIO_FOLDER_ID",
-          "mode": "list",
-          "cachedResultName": "audio",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/YOUR_AUDIO_FOLDER_ID"
+          "mode": "id",
+          "value": "={{ $('When Executed by Another Workflow').first().json.folders.audio }}"
         },
         "options": {}
       },
@@ -318,13 +260,7 @@
         1136
       ],
       "id": "d2e9c47a-b3fe-4201-90db-663a054f92f9",
-      "name": "Uploding intro_audio",
-      "credentials": {
-        "googleDriveOAuth2Api": {
-          "id": "bnYmc52iHLi9179x",
-          "name": "Google Drive account"
-        }
-      }
+      "name": "Uploding intro_audio"
     },
     {
       "parameters": {
@@ -351,13 +287,7 @@
         448
       ],
       "id": "598bd9af-5372-4e83-8cac-10463fb361fd",
-      "name": "OpenRouter Chat Model2",
-      "credentials": {
-        "openRouterApi": {
-          "id": "CAt1JPyMEeQkebmR",
-          "name": "OpenRouter account"
-        }
-      }
+      "name": "OpenRouter Chat Model2"
     },
     {
       "parameters": {
@@ -371,16 +301,22 @@
         304
       ],
       "id": "4de88a2d-d80b-48f8-aafc-2106bacd6ff4",
-      "name": "Mistral Cloud Chat Model",
-      "credentials": {
-        "mistralCloudApi": {
-          "id": "9Sb0sYZUtkRkScqx",
-          "name": "Mistral Cloud account"
-        }
-      }
+      "name": "Mistral Cloud Chat Model"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  ...$json, folders: $('When Executed by Another Workflow').first().json.folders\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -440,
+        -96
+      ],
+      "id": "f01ed862-e1fc-4023-81c7-6449cf3984ff",
+      "name": "Prepare main input"
     }
   ],
-  "pinData": {},
   "connections": {
     "Loop Over Items1": {
       "main": [
@@ -462,7 +398,7 @@
             "index": 0
           },
           {
-            "node": "Call 'Main'",
+            "node": "Prepare main input",
             "type": "main",
             "index": 0
           }
@@ -517,17 +453,6 @@
       "main": [
         [
           {
-            "node": "Audio checking",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Audio checking": {
-      "main": [
-        [
-          {
             "node": "Uploding intro_audio",
             "type": "main",
             "index": 0
@@ -572,18 +497,25 @@
           }
         ]
       ]
+    },
+    "Prepare main input": {
+      "main": [
+        [
+          {
+            "node": "Call 'Main'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "executionTimeout": 1800
   },
-  "versionId": "a7aa405c-e6d8-4fd0-a89d-7def6e797238",
-  "meta": {
-    "templateCredsSetupCompleted": true
-  },
-  "id": "pdMxn0bhU6yDNGS4",
   "tags": []
 }
