@@ -8,6 +8,10 @@ captioned 9:16 MP4. The Python API and `bizbolt-short` CLI render on the CPU usi
 FFmpeg. An optional n8n and GitHub Actions pipeline generates assets, stages them in
 Google Drive, and uploads the rendered video to YouTube.
 
+<p align="center">
+  <img src="docs/assets/demo.gif" width="288" alt="BizBolt demo showing moving artwork, crossfades, and highlighted word-timed captions">
+</p>
+
 ## Run the offline demo
 
 Install Python 3.10+ and FFmpeg with FFprobe, libx264 and libass. Run these commands from the checkout.
@@ -21,6 +25,25 @@ The demo generates its own images and a tone, then applies timed captions. It us
 no credentials, services, model downloads, or Python dependencies at render time.
 Use **Actions → Offline demo** to run the same example on GitHub and download the MP4.
 The workflow also accepts custom narration text for an optional online Edge TTS run.
+
+<details>
+<summary>Recreate the README GIF</summary>
+
+Install DejaVu Sans to match the preview's typography. The offline demo renders
+the generated artwork and supplied word timings. FFmpeg scales the resulting MP4
+and encodes it as a looping 288×512 GIF.
+
+```bash
+python -m pip install . Pillow
+demo_work="$(mktemp -d)"
+python examples/make_sample_images.py "$demo_work/images"
+python examples/offline_demo.py --images "$demo_work/images" -o "$demo_work/demo.mp4"
+ffmpeg -y -i "$demo_work/demo.mp4" -an \
+  -vf 'fps=10,scale=288:512:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle' \
+  -loop 0 docs/assets/demo.gif
+```
+
+</details>
 
 ## Render your own material
 

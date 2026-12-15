@@ -1,4 +1,4 @@
-"""Render generated test images and tones on a machine with FFmpeg."""
+"""Render a captioned short with FFmpeg and a generated tone."""
 
 import argparse
 import subprocess
@@ -6,12 +6,12 @@ import tempfile
 from pathlib import Path
 
 from bizbolt import CaptionStyle, RenderConfig, render_short
+from bizbolt.media import IMAGE_TYPES
 
 
 def create_inputs(folder, count=3, duration=3):
     images = folder / "images"
     images.mkdir()
-    voice = folder / "tone.wav"
     for i in range(count):
         angle = i * 17
         subprocess.run(
@@ -35,6 +35,11 @@ def create_inputs(folder, count=3, duration=3):
             check=True,
             timeout=30,
         )
+    return images, create_tone(folder, duration)
+
+
+def create_tone(folder, duration=3):
+    voice = folder / "tone.wav"
     subprocess.run(
         [
             "ffmpeg",
@@ -50,27 +55,41 @@ def create_inputs(folder, count=3, duration=3):
         check=True,
         timeout=30,
     )
-    return images, voice
+    return voice
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-o", "--output", type=Path, default=Path("demo.mp4"))
+    parser.add_argument(
+        "--images", type=Path, help="use this image directory instead of test patterns"
+    )
     args = parser.parse_args()
+    if args.images is not None and not args.images.is_dir():
+        parser.error(f"image directory not found: {args.images}")
     with tempfile.TemporaryDirectory(prefix="bizbolt-demo-") as work:
-        images, voice = create_inputs(Path(work))
+        if args.images is None:
+            images, voice = create_inputs(Path(work))
+        else:
+            images, voice = args.images, create_tone(Path(work))
         output = render_short(
-            sorted(images.glob("*.png")),
+            sorted(p for p in images.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_TYPES),
             voice,
             args.output,
             words=[
-                {"word": "Three", "start": 0.15, "end": 0.8},
-                {"word": "test", "start": 0.8, "end": 1.1},
-                {"word": "patterns", "start": 1.1, "end": 1.7},
-                {"word": "One", "start": 2.25, "end": 2.5},
-                {"word": "tone", "start": 2.5, "end": 2.9},
+                {"word": "Camera", "start": 0.10, "end": 0.42},
+                {"word": "motion", "start": 0.42, "end": 0.90},
+                {"word": "Soft", "start": 1.04, "end": 1.30},
+                {"word": "crossfades", "start": 1.30, "end": 1.87},
+                {"word": "Timed", "start": 2.02, "end": 2.35},
+                {"word": "captions", "start": 2.35, "end": 2.94},
             ],
-            config=RenderConfig(height=640, caption=CaptionStyle(highlight_color="#62FFE0")),
+            config=RenderConfig(
+                height=640,
+                caption=CaptionStyle(
+                    font="DejaVu Sans", size=100, words_per_caption=2, highlight_color="#62FFE0"
+                ),
+            ),
         )
     print(f"Saved {output}")
 
